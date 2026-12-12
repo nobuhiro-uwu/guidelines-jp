@@ -1,0 +1,59 @@
+name: Update Guidelines & Rebuild Site
+
+on:
+  schedule:
+    # 毎日 JST 06:30（UTC 21:30）に自動チェック
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and convert official guidelines
+        run: python3 scripts/fetch_and_convert.py --sleep 1.0
+
+      - name: Check if guideline markdown files changed
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain guidelines/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            changed_files=$(git status --porcelain guidelines/ | awk '{print $2}' | paste -sd ", " -)
+            echo "files=$changed_files" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit guideline updates
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "guidelines-jp-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add guidelines/ data/state.json
+          git commit -m "Update guidelines: ${{ steps.changes.outputs.files }}"
+
+      - name: Rebuild static site data
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 scripts/build_site.py
+          git add docs/data/ docs/raw/ docs/feed.xml
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            git commit --amend --no-edit
+          fi
+
+      - name: Push updates
+        if: steps.changes.outputs.changed == 'true'
+        run: git push

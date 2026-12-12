@@ -1,0 +1,110 @@
+{
+  "project": "guidelines-jp",
+  "description": "日本の公的ガイドライン・Q&AをMarkdown化し、改定履歴をGitとWebで追えるようにする非公式オープンプロジェクト",
+  "sources": [
+    {
+      "id": "ppc-guidelines-tsusoku",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（通則編）",
+      "short_title": "個人情報保護法ガイドライン（通則編）",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_tsusoku.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-guidelines-offshore",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（外国にある第三者への提供編）",
+      "short_title": "外国にある第三者への提供編",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_offshore.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-guidelines-thirdparty",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（第三者提供時の確認・記録義務編）",
+      "short_title": "第三者提供時の確認・記録義務編",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_thirdparty/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_thirdparty.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-guidelines-anonymous",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（仮名加工情報・匿名加工情報編）",
+      "short_title": "仮名加工情報・匿名加工情報編",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_anonymous/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_anonymous.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-guidelines-ninteidantai",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（認定個人情報保護団体編）",
+      "short_title": "認定個人情報保護団体編",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_ninteidantai/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_ninteidantai.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-appi-qa",
+      "category": "ppc",
+      "title": "「個人情報の保護に関する法律についてのガイドライン」に関するQ&A",
+      "short_title": "個人情報保護法ガイドライン Q&A",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/faq/APPI_QA/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/appi_qa.md",
+      "doc_type": "qa"
+    },
+    {
+      "id": "ppc-guidelines-administrative",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についてのガイドライン（行政機関等編）",
+      "short_title": "行政機関等編",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/guidelines_administrative.md",
+      "doc_type": "guideline"
+    },
+    {
+      "id": "ppc-koutekibumon-qa",
+      "category": "ppc",
+      "title": "個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）Q&A",
+      "short_title": "行政機関等向け Q&A",
+      "org": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/koutekibumon_qa/",
+      "index_url": "https://www.ppc.go.jp/personalinfo/legal/",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.ppc.go.jp/notice/kiyaku",
+      "output_path": "guidelines/ppc/koutekibumon_qa.md",
+      "doc_type": "qa"
+    }
+  ]
+}
