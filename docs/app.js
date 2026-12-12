@@ -21,8 +21,11 @@
     catalog: null,
     searchIndex: null,
     history: null,
+    topics: [],
     activeView: "search",
     searchScope: "all",
+    lastHits: [],
+    lastQuery: "",
     currentDoc: null,
     currentRawText: "",
     currentRawFilename: "",
@@ -365,27 +368,205 @@
     document.body.style.overflow = "";
   }
 
-  function makeSnippet(text, query) {
+  async function openLlmsTxtModal() {
+    $("rawModalTitle").textContent = "llms.txt — AI エージェント向け案内";
+    $("rawModalSub").textContent = "目的別おすすめ資料と機械可読インデックス一覧（UTF-8）";
+    $("rawModalContent").textContent = "読み込み中…";
+    $("copyFeedback").textContent = "";
+    $("rawModalBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+
+    try {
+      const res = await fetch("./llms.txt");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buf = await res.arrayBuffer();
+      const text = new TextDecoder("utf-8").decode(buf);
+      state.currentRawText = text;
+      state.currentRawFilename = "llms.txt";
+      $("rawModalContent").textContent = text;
+    } catch (err) {
+      $("rawModalContent").textContent = "llms.txt を読み込めませんでした。";
+      console.error(err);
+    }
+  }
+
+  /* 日本語の自然文（相談文）から検索語・意図トピックを抽出する */
+  function analyzeQuery(rawQuery) {
+    const normalized = rawQuery.trim().toLowerCase();
+    // 1. 意図トピックとの照合
+    const matchedTopics = [];
+    const expandedTerms = new Set();
+    const preferredDocs = new Map();
+
+    for (const topic of state.topics) {
+      const matchedTriggers = topic.triggers.filter((tr) => normalized.includes(tr.toLowerCase()));
+      if (matchedTriggers.length > 0) {
+        matchedTopics.push({ topic, weight: matchedTriggers.length, matchedTriggers });
+        for (const ex of topic.expand) expandedTerms.add(ex.toLowerCase());
+        for (const did of topic.recommended_docs) {
+          preferredDocs.set(did, (preferredDocs.get(did) || 0) + matchedTriggers.length);
+        }
+      }
+    }
+    matchedTopics.sort((a, b) => b.weight - a.weight);
+
+    // 2. 自然文から直接キーワード（漢字・カタカナ・英数字のまとまり、およびスペース区切り）を抽出
+    const stopWords = new Set([
+      "こと", "もの", "とき", "場合", "方法", "対応", "ルール", "規定", "基準", "確認",
+      "大丈夫", "可能", "必要", "教えて", "知りたい", "について", "したい", "ですか", "ますか",
+    ]);
+    const directSet = new Set();
+
+    // 空白や記号で分けた塊が短ければそのまま採用
+    for (const piece of normalized.split(/[\s、。？！?!・／/（）()「」]+/)) {
+      if (piece.length >= 2 && piece.length <= 14 && !stopWords.has(piece)) {
+        directSet.add(piece);
+      }
+    }
+    // 漢字・カタカナ・英数字の連続語（2文字以上）を抜き出す
+    const tokenMatches = normalized.match(/[一-龥々ヶ]{2,}|[ァ-ヴー]{2,}|[a-z0-9]{2,}/g) || [];
+    for (const tok of tokenMatches) {
+      if (!stopWords.has(tok)) directSet.add(tok);
+    }
+    // よく使う1文字＋ひらがな複合語やトリガー一致語も直接語へ
+    for (const mt of matchedTopics) {
+      for (const tr of mt.matchedTriggers) directSet.add(tr.toLowerCase());
+    }
+
+    const directTerms = Array.from(directSet);
+    const expandList = Array.from(expandedTerms).filter((t) => !directSet.has(t));
+
+    return {
+      raw: rawQuery.trim(),
+      directTerms,
+      expandTerms: expandList,
+      matchedTopics,
+      preferredDocs,
+    };
+  }
+
+  function makeSnippetMulti(text, highlightTerms) {
     const lower = text.toLowerCase();
-    const idx = lower.indexOf(query.toLowerCase());
-    if (idx === -1) return escapeHtml(text.slice(0, 130)) + (text.length > 130 ? "…" : "");
-    const start = Math.max(0, idx - 45);
-    const end = Math.min(text.length, idx + query.length + 95);
-    const before = escapeHtml(text.slice(start, idx));
-    const match = escapeHtml(text.slice(idx, idx + query.length));
-    const after = escapeHtml(text.slice(idx + query.length, end));
-    return `${start > 0 ? "…" : ""}${before}<mark>${match}</mark>${after}${end < text.length ? "…" : ""}`;
+    let bestIdx = -1;
+    let bestTerm = "";
+    for (const t of highlightTerms) {
+      if (!t || t.length < 2) continue;
+      const idx = lower.indexOf(t);
+      if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) {
+        bestIdx = idx;
+        bestTerm = t;
+      }
+    }
+    if (bestIdx === -1) return escapeHtml(text.slice(0, 140)) + (text.length > 140 ? "…" : "");
+    const start = Math.max(0, bestIdx - 45);
+    const end = Math.min(text.length, bestIdx + bestTerm.length + 100);
+    let slice = escapeHtml(text.slice(start, end));
+
+    // 長い語から順にハイライト（最大4語）
+    const unique = Array.from(new Set(highlightTerms.filter((t) => t.length >= 2)))
+      .sort((a, b) => b.length - a.length)
+      .slice(0, 4);
+    for (const term of unique) {
+      const escapedTerm = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      slice = slice.replace(new RegExp(`(${escapedTerm})`, "gi"), "<mark>$1</mark>");
+    }
+    return `${start > 0 ? "…" : ""}${slice}${end < text.length ? "…" : ""}`;
+  }
+
+  function renderRecommendations(analysis, scoredHits) {
+    const box = $("recommendBox");
+    if (!state.catalog) {
+      box.hidden = true;
+      return;
+    }
+
+    const docById = new Map(state.catalog.documents.map((d) => [d.id, d]));
+    const docBestHit = new Map();
+    const docScore = new Map();
+
+    for (const { entry, score } of scoredHits) {
+      docScore.set(entry.doc_id, (docScore.get(entry.doc_id) || 0) + Math.min(score, 30));
+      if (!docBestHit.has(entry.doc_id)) {
+        docBestHit.set(entry.doc_id, entry);
+      }
+    }
+    // 意図トピックから推薦された資料にボーナスを加算
+    for (const [did, w] of analysis.preferredDocs.entries()) {
+      docScore.set(did, (docScore.get(did) || 0) + w * 40);
+    }
+
+    const rankedDocIds = Array.from(docScore.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([did]) => did)
+      .filter((did) => docById.has(did))
+      .slice(0, 3);
+
+    if (!rankedDocIds.length) {
+      box.hidden = true;
+      return;
+    }
+
+    const topicReasonByDoc = new Map();
+    for (const { topic } of analysis.matchedTopics) {
+      for (const did of topic.recommended_docs) {
+        if (!topicReasonByDoc.has(did)) {
+          topicReasonByDoc.set(did, `${topic.label}：${topic.reason}`);
+        }
+      }
+    }
+
+    const itemsHtml = rankedDocIds
+      .map((did) => {
+        const doc = docById.get(did);
+        const best = docBestHit.get(did);
+        const reason = topicReasonByDoc.get(did) || doc.summary;
+        const bestSecHtml = best
+          ? `<p class="recommend-best-sec">関連する見出し：<button type="button" class="text-action rec-jump-btn" style="padding:1px 4px;font-size:0.82rem;" data-doc-id="${escapeHtml(did)}" data-sec-id="${escapeHtml(best.sec_id)}">${escapeHtml(best.heading)}</button></p>`
+          : "";
+        return `
+          <div class="recommend-item">
+            <div class="recommend-item-head">
+              <button type="button" class="recommend-doc-btn rec-jump-btn" data-doc-id="${escapeHtml(did)}" data-sec-id="${best ? escapeHtml(best.sec_id) : ""}">
+                ${escapeHtml(doc.short_title)}
+              </button>
+              <a class="text-action" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">公式 ↗</a>
+            </div>
+            <p class="recommend-reason">${escapeHtml(reason)}</p>
+            ${bestSecHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    box.hidden = false;
+    box.innerHTML = `
+      <p class="recommend-label">まず読むと早いおすすめ資料</p>
+      <div class="recommend-list">${itemsHtml}</div>
+    `;
+
+    box.querySelectorAll(".rec-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openDocument(btn.dataset.docId, btn.dataset.secId || null));
+    });
   }
 
   function runSearch(rawQuery) {
     const q = rawQuery.trim();
+    state.lastQuery = q;
     const sec = $("searchResultsSection");
     const dir = $("directorySection");
     $("searchClearBtn").hidden = !q;
+    $("copyForAiStatus").textContent = "";
+
+    // URL クエリを静かに同期（共有しやすいように）
+    const url = new URL(window.location.href);
+    if (q) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
 
     if (!q || q.length < 2) {
       sec.hidden = true;
       dir.hidden = false;
+      state.lastHits = [];
       return;
     }
 
@@ -393,35 +574,71 @@
     dir.hidden = true;
 
     if (!state.searchIndex) {
+      $("recommendBox").hidden = true;
       $("searchSummary").textContent = "検索データを準備しています…";
       $("searchResultsList").innerHTML = "";
+      $("copyForAiBtn").hidden = true;
       return;
     }
 
-    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    let hits = [];
+    const analysis = analyzeQuery(q);
+    const highlightTerms = [...analysis.directTerms, ...analysis.expandTerms];
+
+    const scored = [];
     for (const entry of state.searchIndex) {
       if (state.searchScope !== "all" && entry.doc_type !== state.searchScope) continue;
-      const hay = (entry.heading + " " + entry.text).toLowerCase();
-      if (terms.every((t) => hay.includes(t))) {
-        // 見出し一致と Q&A をやや上位に並べる（一般の人が答えに辿り着きやすくする）
-        const score =
-          (entry.heading.toLowerCase().includes(terms[0]) ? 20 : 0) +
-          (entry.doc_type === "qa" ? 5 : 0);
-        hits.push({ entry, score });
+      const headLow = entry.heading.toLowerCase();
+      const bodyLow = entry.text.toLowerCase();
+      let score = 0;
+      let directMatchedCount = 0;
+
+      // 完全フレーズ一致（短い語句のとき強く評価）
+      if (q.length <= 16 && (headLow.includes(q.toLowerCase()) || bodyLow.includes(q.toLowerCase()))) {
+        score += headLow.includes(q.toLowerCase()) ? 45 : 22;
       }
+
+      for (const term of analysis.directTerms) {
+        const inHead = headLow.includes(term);
+        const inBody = bodyLow.includes(term);
+        if (inHead || inBody) {
+          directMatchedCount += 1;
+          if (inHead) score += 18;
+          if (inBody) score += 7;
+        }
+      }
+
+      for (const term of analysis.expandTerms) {
+        if (headLow.includes(term)) score += 9;
+        else if (bodyLow.includes(term)) score += 3;
+      }
+
+      if (score <= 0) continue;
+
+      // 複数語が同時に一致したセクションを強く優先
+      if (directMatchedCount >= 2) score += directMatchedCount * 10;
+      if (analysis.preferredDocs.has(entry.doc_id)) {
+        score += Math.min(12, analysis.preferredDocs.get(entry.doc_id) * 5);
+      }
+      if (entry.doc_type === "qa") score += 4;
+
+      scored.push({ entry, score });
     }
 
-    hits.sort((a, b) => b.score - a.score);
-    const shown = hits.slice(0, 40);
+    scored.sort((a, b) => b.score - a.score);
+    state.lastHits = scored.slice(0, 5).map((s) => s.entry);
 
-    if (!hits.length) {
+    renderRecommendations(analysis, scored);
+
+    const shown = scored.slice(0, 35);
+    if (!scored.length) {
       $("searchSummary").textContent = `「${q}」に一致する箇所は見つかりませんでした。別の言葉でお試しください。`;
       $("searchResultsList").innerHTML = "";
+      $("copyForAiBtn").hidden = true;
       return;
     }
 
-    $("searchSummary").textContent = `「${q}」に一致：${hits.length.toLocaleString()} 件（上位 ${shown.length} 件を表示）`;
+    $("copyForAiBtn").hidden = false;
+    $("searchSummary").textContent = `関連する箇所：${scored.length.toLocaleString()} 件（関連度が高い上位 ${shown.length} 件を表示）`;
     $("searchResultsList").innerHTML = shown
       .map(({ entry: h }) => {
         const kind = h.doc_type === "qa" ? "Q&A" : "ガイドライン";
@@ -431,7 +648,7 @@
             <button type="button" class="hit-heading" data-doc-id="${escapeHtml(h.doc_id)}" data-sec-id="${escapeHtml(h.sec_id)}">
               ${escapeHtml(h.heading)}
             </button>
-            <p class="hit-snippet">${makeSnippet(h.text, terms[0])}</p>
+            <p class="hit-snippet">${makeSnippetMulti(h.text, highlightTerms)}</p>
           </article>
         `;
       })
@@ -484,6 +701,28 @@
     $("openRawModalBtn").addEventListener("click", () => {
       if (state.currentDoc) openRawModal(state.currentDoc.id);
     });
+    const llmsBtn = $("openLlmsTxtBtn");
+    if (llmsBtn) llmsBtn.addEventListener("click", openLlmsTxtModal);
+
+    $("copyForAiBtn").addEventListener("click", async () => {
+      if (!state.lastHits.length) return;
+      const excerpts = state.lastHits
+        .map(
+          (h, idx) =>
+            `[${idx + 1}] ${h.doc_title}「${h.heading}」\n出典：個人情報保護委員会（${h.url}）\n${h.text.slice(0, 600)}${h.text.length > 600 ? "…" : ""}`
+        )
+        .join("\n\n");
+      const prompt =
+        `以下の個人情報保護委員会の公式ガイドライン・Q&Aの抜粋を根拠として、次の疑問にわかりやすく答えてください。抜粋に書かれていないことは推測せず、確認が必要な点として明記してください。\n\n` +
+        `【知りたいこと】\n${state.lastQuery}\n\n` +
+        `【参照する公式資料の抜粋】\n${excerpts}`;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        $("copyForAiStatus").textContent = "コピーしました";
+      } catch {
+        $("copyForAiStatus").textContent = "コピーに失敗しました";
+      }
+    });
     $("closeRawModalBtn").addEventListener("click", closeRawModal);
     $("rawModalBackdrop").addEventListener("click", (e) => {
       if (e.target === $("rawModalBackdrop")) closeRawModal();
@@ -520,18 +759,28 @@
   async function init() {
     setupEvents();
     try {
-      const [catRes, histRes, idxRes] = await Promise.all([
+      const [catRes, histRes, idxRes, topicRes] = await Promise.all([
         fetch("./data/catalog.json"),
         fetch("./data/history.json"),
         fetch("./data/search_index.json"),
+        fetch("./data/recommend_topics.json"),
       ]);
       state.catalog = await catRes.json();
       state.history = await histRes.json();
       state.searchIndex = await idxRes.json();
+      const topicJson = await topicRes.json();
+      state.topics = topicJson.topics || [];
 
       renderDirectory();
       renderDevFiles();
       renderHistory();
+
+      // URL クエリ ?q=... からの直接おすすめ表示に対応
+      const urlQuery = new URLSearchParams(window.location.search).get("q");
+      if (urlQuery) {
+        $("searchInput").value = urlQuery;
+        runSearch(urlQuery);
+      }
 
       if (window.location.hash.startsWith("#doc=")) {
         const params = new URLSearchParams(window.location.hash.slice(1));

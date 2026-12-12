@@ -1,0 +1,35 @@
+# guidelines-jp（公的ガイドライン履歴アーカイブ・非公式）
+
+> 個人情報保護委員会が公開する公式ガイドライン・Q&A（公共データ利用規約 第1.0版 / PDL1.0 準拠）を Markdown 化し、改定履歴を管理する非公式アーカイブです。
+> 回答や調査に利用する場合は、必ず出典（個人情報保護委員会ウェブサイト・各公式URL）を明記してください。
+
+## 目的別おすすめ資料（AI エージェント向けルーティング）
+
+- **漏えい・紛失・誤送信が起きたとき**：[ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 漏えい等の報告義務・本人通知の基準と具体的な対応例が載っています。
+- **海外クラウド・国外サービス・越境移転**：[外国にある第三者への提供編](./raw/ppc-guidelines-offshore.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 国外サーバーや海外企業へデータを渡す際の同意・情報提供・例外ルールが載っています。
+- **防犯カメラ・顔認証・映像データ**：[よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) / [ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) — 防犯カメラ映像の個人情報該当性や通知・公表の実務Q&Aが充実しています。
+- **他社への提供・共有・業務委託・名簿**：[第三者提供時の確認・記録義務編](./raw/ppc-guidelines-thirdparty.md) / [ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 同意が必要な範囲、委託・共同利用の例外、提供時の確認・記録義務が整理されています。
+- **従業員情報・健康診断・要配慮個人情報**：[ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 要配慮個人情報の定義・取得時の事前同意・従業者監督のルールが確認できます。
+- **メールアドレス・氏名・住所・Cookie等**：[よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) / [ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) — メールアドレス単体や Cookie 等が個人情報・個人関連情報に当たるかの具体例が載っています。
+- **データ分析・AI学習・仮名加工・匿名加工**：[仮名加工情報・匿名加工情報編](./raw/ppc-guidelines-anonymous.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 個人を特定できない形への加工基準と社内分析・外部提供のルールがまとまっています。
+- **安全管理措置・パスワード・暗号化・社内規程**：[ガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) / [よくある質問（事業者向け Q&A）](./raw/ppc-appi-qa.md) — 組織的・人的・物理的・技術的安全管理措置の具体手法（中小規模事業者向けの特例含む）が載っています。
+- **自治体・市役所・公立学校・行政機関の実務**：[ガイドライン（行政機関等編）](./raw/ppc-guidelines-administrative.md) / [行政機関等向け Q&A](./raw/ppc-koutekibumon-qa.md) — 自治体・国・独立行政法人・公立学校向けの基準と窓口実務Q&Aがまとまっています。
+
+## 収録ドキュメント一覧（Markdown 原文 / 構造化 JSON）
+
+- [個人情報の保護に関する法律についてのガイドライン（通則編）](./raw/ppc-guidelines-tsusoku.md) | [JSON](./data/docs/ppc-guidelines-tsusoku.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/) — 取得・利用目的・安全管理・漏えい報告など、事業者が守るべき基本ルール全般。（平成28年11月 （令和８年６月一部改正））
+- [「個人情報の保護に関する法律についてのガイドライン」に関するQ&A](./raw/ppc-appi-qa.md) | [JSON](./data/docs/ppc-appi-qa.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/faq/APPI_QA/) — 「メールアドレスは個人情報？」「防犯カメラは？」など、実務の疑問を一問一答で解説。（令和８年10月30日）
+- [個人情報の保護に関する法律についてのガイドライン（外国にある第三者への提供編）](./raw/ppc-guidelines-offshore.md) | [JSON](./data/docs/ppc-guidelines-offshore.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/) — 海外の企業や国外サーバーのクラウドサービスへ個人データを渡すときのルール。（平成28年11月 （令和７年12月一部改正））
+- [個人情報の保護に関する法律についてのガイドライン（第三者提供時の確認・記録義務編）](./raw/ppc-guidelines-thirdparty.md) | [JSON](./data/docs/ppc-guidelines-thirdparty.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_thirdparty/) — 他社へ個人データを提供・受領するときに必要な確認項目と記録の残し方。（平成28年11月（令和5年12月一部改正））
+- [個人情報の保護に関する法律についてのガイドライン（仮名加工情報・匿名加工情報編）](./raw/ppc-guidelines-anonymous.md) | [JSON](./data/docs/ppc-guidelines-anonymous.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_anonymous/) — 個人を特定できない形に加工して社内分析や外部提供に活用するための基準。（平成28年11月 （令和８年４月一部改正））
+- [個人情報の保護に関する法律についてのガイドライン（認定個人情報保護団体編）](./raw/ppc-guidelines-ninteidantai.md) | [JSON](./data/docs/ppc-guidelines-ninteidantai.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_ninteidantai/) — 認定個人情報保護団体による苦情処理・指針作成などの運用ルール。（令和３年８月 （令和７年12月一部改正））
+- [個人情報の保護に関する法律についてのガイドライン（行政機関等編）](./raw/ppc-guidelines-administrative.md) | [JSON](./data/docs/ppc-guidelines-administrative.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/) — 国の機関・地方自治体・独立行政法人・公立大学等が個人情報を扱う際の基準。（令和4年1月 （令和８年12月一部改正））
+- [個人情報の保護に関する法律についての事務対応ガイド（行政機関等向け）Q&A](./raw/ppc-koutekibumon-qa.md) | [JSON](./data/docs/ppc-koutekibumon-qa.json) | [公式一次ページ](https://www.ppc.go.jp/personalinfo/legal/koutekibumon_qa/) — 自治体や公的機関の窓口・実務で迷いやすい論点をまとめた一問一答。（令和４年２月 （令和８年11月更新） 個人情報保護委員会事務局）
+
+## 機械可読インデックス
+
+- [カタログ JSON](./data/catalog.json)
+- [トピック推薦マップ JSON](./data/recommend_topics.json)
+- [全セクション検索インデックス JSON](./data/search_index.json)
+- [改定履歴 JSON](./data/history.json)
+- [更新 RSS フィード](./feed.xml)

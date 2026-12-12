@@ -37,32 +37,37 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="気になる言葉を入力（例：メールアドレス、防犯カメラ、漏えい、海外クラウド）"
+            placeholder="知りたいことをそのまま入力（例：海外のクラウドに顧客データを入れて大丈夫？ / 漏えいしたとき）"
             autocomplete="off"
           />
           <button type="button" id="searchClearBtn" class="clear-btn" hidden aria-label="入力を消す">消す</button>
         </div>
 
-        <div class="example-queries" aria-label="よく調べられる言葉">
-          <span class="hint-label">検索例</span>
-          <button type="button" class="text-action" data-query="メールアドレス">メールアドレス</button>
-          <button type="button" class="text-action" data-query="防犯カメラ">防犯カメラ</button>
-          <button type="button" class="text-action" data-query="漏えい">漏えい</button>
-          <button type="button" class="text-action" data-query="名簿">名簿</button>
-          <button type="button" class="text-action" data-query="クラウド">クラウド</button>
-          <button type="button" class="text-action" data-query="要配慮個人情報">要配慮個人情報</button>
-          <button type="button" class="text-action" data-query="安全管理措置">安全管理措置</button>
+        <div class="example-queries" aria-label="相談・検索の例">
+          <span class="hint-label">入力の例</span>
+          <button type="button" class="text-action" data-query="海外のクラウドに顧客データを入れて大丈夫？">海外クラウドに顧客データ</button>
+          <button type="button" class="text-action" data-query="防犯カメラの映像を警察に渡してもいい？">防犯カメラ映像の提供</button>
+          <button type="button" class="text-action" data-query="顧客のメールアドレスが漏えいしたときの対応">メール漏えい時の対応</button>
+          <button type="button" class="text-action" data-query="社員の健康診断の結果を保管したい">社員の健康診断</button>
+          <button type="button" class="text-action" data-query="名刺の情報を営業や分析に使いたい">名刺・データ分析</button>
+          <button type="button" class="text-action" data-query="市役所の窓口で個人情報を扱うルール">自治体の窓口ルール</button>
         </div>
       </section>
 
-      <!-- 検索結果エリア（入力時のみ表示） -->
+      <!-- 検索・おすすめ結果エリア（入力時のみ表示） -->
       <section id="searchResultsSection" class="search-results-section" hidden aria-live="polite">
+        <div id="recommendBox" class="recommend-box" hidden></div>
+
         <div class="results-bar">
           <p id="searchSummary" class="results-summary"></p>
-          <div class="results-scope" role="group" aria-label="絞り込み">
-            <button type="button" class="scope-btn is-active" data-scope="all">すべて</button>
-            <button type="button" class="scope-btn" data-scope="qa">Q&amp;A（一問一答）</button>
-            <button type="button" class="scope-btn" data-scope="guideline">ガイドライン本文</button>
+          <div class="results-controls">
+            <div class="results-scope" role="group" aria-label="絞り込み">
+              <button type="button" class="scope-btn is-active" data-scope="all">すべて</button>
+              <button type="button" class="scope-btn" data-scope="qa">Q&amp;A</button>
+              <button type="button" class="scope-btn" data-scope="guideline">本文</button>
+            </div>
+            <button type="button" id="copyForAiBtn" class="text-action" hidden>上位の根拠を AI 用にコピー</button>
+            <span id="copyForAiStatus" class="hint-label" aria-live="polite"></span>
           </div>
         </div>
         <div id="searchResultsList" class="results-list"></div>
@@ -114,14 +119,19 @@
           利用条件は同委員会の定める<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約（第1.0版）</a>に準拠しています。本サイトは個人による非公式の運営であり、個人情報保護委員会その他の公的機関が作成したものではありません。正確な最新情報や法的判断は、必ず各資料の公式ページをご確認ください。
         </p>
 
-        <h2 class="section-heading">開発者・研究者向け（データ利用）</h2>
+        <h2 class="section-heading">開発者・AI エージェント向け（データ利用）</h2>
         <p>
-          各資料は構造化された Markdown テキストとして管理しており、改定があるたびに自動で履歴を残しています。AI の参照資料や調査用データとして利用できます。
+          各資料は構造化された Markdown テキストとして管理しており、改定があるたびに自動で履歴を残しています。AI エージェントが目的別に読むべき資料を選べる案内ファイル（<code>llms.txt</code>）と推薦マップ（JSON）も用意しています。
+        </p>
+        <p class="hint-line">
+          AI エージェント向け案内：
+          <button type="button" id="openLlmsTxtBtn" class="text-action">llms.txt を表示 / コピー</button>
+          ·
+          <a href="./data/recommend_topics.json" target="_blank" rel="noopener">推薦マップ JSON</a>
+          ·
+          <a href="./feed.xml" target="_blank" rel="noopener">RSS フィード</a>
         </p>
         <div id="devFilesList" class="dev-files-list"></div>
-        <p class="hint-line">
-          更新通知：<a href="./feed.xml" target="_blank" rel="noopener">RSS フィード</a>
-        </p>
       </div>
     </section>
 

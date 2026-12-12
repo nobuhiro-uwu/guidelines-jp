@@ -280,9 +280,70 @@ input {
   padding: 3px 8px;
 }
 
+/* おすすめ資料ブロック（カード・影なし、朱の左線と綴じ面だけで示す） */
+.recommend-box {
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  background: var(--toji);
+  border-left: 2px solid var(--shu);
+}
+.recommend-label {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--usuzumi);
+  letter-spacing: 0.04em;
+}
+.recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.recommend-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--kei);
+}
+.recommend-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.recommend-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.recommend-doc-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--sumi);
+  cursor: pointer;
+  text-align: left;
+}
+.recommend-doc-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.recommend-reason {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--usuzumi);
+  line-height: 1.7;
+}
+.recommend-best-sec {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--hai);
+}
+
 /* 検索結果 */
 .search-results-section {
-  margin-top: 36px;
+  margin-top: 32px;
   max-width: 46em;
 }
 .results-bar {
@@ -293,6 +354,12 @@ input {
   flex-wrap: wrap;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--kei);
+}
+.results-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .results-summary {
   margin: 0;

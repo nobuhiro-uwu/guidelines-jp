@@ -49,10 +49,22 @@ def parse_markdown_sections(md_text: str) -> tuple[dict[str, str], list[dict]]:
         content = "\n".join(cur_lines).strip()
         if content or sec_idx > 0:
             sec_idx += 1
+            heading_display = cur_title
+            # Q&A の「Ｑ１－１」だけの見出しに、1行目の質問文を自動で添えて検索結果を見やすくする
+            if re.match(r"^[ＱQ][０-９0-9]", cur_title) and len(cur_title) <= 16:
+                first_line = ""
+                for ln in cur_lines:
+                    s = ln.strip()
+                    if s and not s.startswith("**Ａ") and not s.startswith("**A"):
+                        first_line = re.sub(r"[*_`]", "", s)
+                        break
+                if first_line:
+                    short_q = first_line[:90] + ("…" if len(first_line) > 90 else "")
+                    heading_display = f"{cur_title}　{short_q}"
             sections.append({
                 "id": f"sec-{sec_idx}",
                 "level": cur_level,
-                "heading": cur_title,
+                "heading": heading_display,
                 "content": content,
             })
 
@@ -289,6 +301,125 @@ def main() -> int:
         json.dumps({"built_at": built_at, "commits": history}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    # AI エージェント & ブラウザ共用の推薦トピック設定と llms.txt を生成
+    recommend_topics = [
+        {
+            "id": "leak",
+            "label": "漏えい・紛失・誤送信が起きたとき",
+            "triggers": ["漏えい", "漏洩", "漏れ", "流出", "誤送信", "紛失", "ランサムウェア", "不正アクセス", "乗っ取り", "事故", "インシデント", "報告"],
+            "expand": ["漏えい", "報告", "本人への通知", "安全管理措置"],
+            "recommended_docs": ["ppc-guidelines-tsusoku", "ppc-appi-qa"],
+            "reason": "漏えい等の報告義務・本人通知の基準と具体的な対応例が載っています。",
+        },
+        {
+            "id": "overseas-cloud",
+            "label": "海外クラウド・国外サービス・越境移転",
+            "triggers": ["海外", "外国", "国外", "クラウド", "aws", "gcp", "azure", "google", "saas", "openai", "米国", "アメリカ", "eu", "越境", "サーバー"],
+            "expand": ["外国にある第三者", "外国", "クラウド", "越境", "委託"],
+            "recommended_docs": ["ppc-guidelines-offshore", "ppc-appi-qa"],
+            "reason": "国外サーバーや海外企業へデータを渡す際の同意・情報提供・例外ルールが載っています。",
+        },
+        {
+            "id": "camera",
+            "label": "防犯カメラ・顔認証・映像データ",
+            "triggers": ["カメラ", "防犯カメラ", "監視カメラ", "録画", "映像", "動画", "顔認証", "顔識別", "写真", "撮影"],
+            "expand": ["カメラ", "防犯カメラ", "顔識別", "利用目的", "個人識別符号"],
+            "recommended_docs": ["ppc-appi-qa", "ppc-guidelines-tsusoku"],
+            "reason": "防犯カメラ映像の個人情報該当性や通知・公表の実務Q&Aが充実しています。",
+        },
+        {
+            "id": "thirdparty-transfer",
+            "label": "他社への提供・共有・業務委託・名簿",
+            "triggers": ["第三者", "他社", "外部", "共有", "渡す", "提供", "委託", "外注", "名簿", "名刺", "営業", "共同利用", "オプトアウト", "警察", "弁護士"],
+            "expand": ["第三者提供", "委託", "共同利用", "確認", "記録", "オプトアウト"],
+            "recommended_docs": ["ppc-guidelines-thirdparty", "ppc-guidelines-tsusoku", "ppc-appi-qa"],
+            "reason": "同意が必要な範囲、委託・共同利用の例外、提供時の確認・記録義務が整理されています。",
+        },
+        {
+            "id": "employee-sensitive",
+            "label": "従業員情報・健康診断・要配慮個人情報",
+            "triggers": ["社員", "従業員", "バイト", "採用", "人事", "健康診断", "病歴", "診断書", "医療", "障害", "要配慮", "犯罪歴", "センシティブ"],
+            "expand": ["要配慮個人情報", "従業者", "健康", "取得", "同意"],
+            "recommended_docs": ["ppc-guidelines-tsusoku", "ppc-appi-qa"],
+            "reason": "要配慮個人情報の定義・取得時の事前同意・従業者監督のルールが確認できます。",
+        },
+        {
+            "id": "contact-info",
+            "label": "メールアドレス・氏名・住所・Cookie等",
+            "triggers": ["メール", "メアド", "メルマガ", "メールアドレス", "電話番号", "住所", "氏名", "名前", "cookie", "クッキー", "ipアドレス", "id", "顧客"],
+            "expand": ["メールアドレス", "個人情報", "個人関連情報", "識別"],
+            "recommended_docs": ["ppc-appi-qa", "ppc-guidelines-tsusoku"],
+            "reason": "メールアドレス単体や Cookie 等が個人情報・個人関連情報に当たるかの具体例が載っています。",
+        },
+        {
+            "id": "anonymization-ai",
+            "label": "データ分析・AI学習・仮名加工・匿名加工",
+            "triggers": ["ai", "生成ai", "機械学習", "学習", "分析", "統計", "加工", "匿名", "仮名", "ビッグデータ", "マスキング", "データ活用"],
+            "expand": ["仮名加工情報", "匿名加工情報", "加工", "統計", "利用目的"],
+            "recommended_docs": ["ppc-guidelines-anonymous", "ppc-appi-qa"],
+            "reason": "個人を特定できない形への加工基準と社内分析・外部提供のルールがまとまっています。",
+        },
+        {
+            "id": "security",
+            "label": "安全管理措置・パスワード・暗号化・社内規程",
+            "triggers": ["安全管理", "セキュリティ", "暗号化", "パスワード", "アクセス制御", "規程", "ポリシー", "プライバシーポリシー", "中小企業", "管理"],
+            "expand": ["安全管理措置", "基本方針", "規律", "組織的", "技術的"],
+            "recommended_docs": ["ppc-guidelines-tsusoku", "ppc-appi-qa"],
+            "reason": "組織的・人的・物理的・技術的安全管理措置の具体手法（中小規模事業者向けの特例含む）が載っています。",
+        },
+        {
+            "id": "public-sector",
+            "label": "自治体・市役所・公立学校・行政機関の実務",
+            "triggers": ["自治体", "市役所", "県庁", "役所", "公務員", "行政機関", "公立", "国立大学", "学校", "条例", "開示請求", "窓口"],
+            "expand": ["行政機関等", "地方公共団体", "保有個人情報", "開示", "利用目的"],
+            "recommended_docs": ["ppc-guidelines-administrative", "ppc-koutekibumon-qa"],
+            "reason": "自治体・国・独立行政法人・公立学校向けの基準と窓口実務Q&Aがまとまっています。",
+        },
+    ]
+    (DATA_DIR / "recommend_topics.json").write_text(
+        json.dumps({"built_at": built_at, "topics": recommend_topics}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # AI エージェント向け llms.txt を生成
+    llms_lines = [
+        "# guidelines-jp（公的ガイドライン履歴アーカイブ・非公式）",
+        "",
+        "> 個人情報保護委員会が公開する公式ガイドライン・Q&A（公共データ利用規約 第1.0版 / PDL1.0 準拠）を Markdown 化し、改定履歴を管理する非公式アーカイブです。",
+        "> 回答や調査に利用する場合は、必ず出典（個人情報保護委員会ウェブサイト・各公式URL）を明記してください。",
+        "",
+        "## 目的別おすすめ資料（AI エージェント向けルーティング）",
+        "",
+    ]
+    doc_by_id = {d["id"]: d for d in catalog_docs}
+    for t in recommend_topics:
+        recs = []
+        for did in t["recommended_docs"]:
+            if did in doc_by_id:
+                recs.append(f"[{doc_by_id[did]['short_title']}](./raw/{did}.md)")
+        llms_lines.append(f"- **{t['label']}**：{' / '.join(recs)} — {t['reason']}")
+    llms_lines.extend([
+        "",
+        "## 収録ドキュメント一覧（Markdown 原文 / 構造化 JSON）",
+        "",
+    ])
+    for d in catalog_docs:
+        llms_lines.append(
+            f"- [{d['title']}](./raw/{d['id']}.md) | [JSON](./data/docs/{d['id']}.json) | [公式一次ページ]({d['url']}) — {d['summary']}（{d['revision_note']}）"
+        )
+    llms_lines.extend([
+        "",
+        "## 機械可読インデックス",
+        "",
+        "- [カタログ JSON](./data/catalog.json)",
+        "- [トピック推薦マップ JSON](./data/recommend_topics.json)",
+        "- [全セクション検索インデックス JSON](./data/search_index.json)",
+        "- [改定履歴 JSON](./data/history.json)",
+        "- [更新 RSS フィード](./feed.xml)",
+        "",
+    ])
+    (DOCS_DIR / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
 
     (DOCS_DIR / "feed.xml").write_text(build_rss(catalog, history), encoding="utf-8")
 
