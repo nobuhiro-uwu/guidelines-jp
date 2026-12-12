@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>公的ガイドライン履歴アーカイブ (guidelines-jp)</title>
+    <description>国の公的ガイドライン・Q&amp;AをMarkdown化し改定差分を追跡する非公式アーカイブ</description>
+    <language>ja</language>
+    <lastBuildDate>Sat, 12 Dec 2026 06:55:32 +0000</lastBuildDate>
+    <item>
+      <title>Initial import: 8 PPC guidelines &amp; Q&amp;A</title>
+      <description>Initial import: 8 PPC guidelines &amp; Q&amp;A（対象: guidelines/ppc/appi_qa.md, guidelines/ppc/guidelines_administrative.md, guidelines/ppc/guidelines_anonymous.md, guidelines/ppc/guidelines_ninteidantai.md, guidelines/ppc/guidelines_offshore.md, guidelines/ppc/guidelines_thirdparty.md, guidelines/ppc/guidelines_tsusoku.md, guidelines/ppc/koutekibumon_qa.md）</description>
+      <guid isPermaLink="false">240be817ca7ff447c73b3ff9ace6ea320846a5a3</guid>
+      <pubDate>2026-12-12T15:55:32+09:00</pubDate>
+    </item>
+  </channel>
+</rss>

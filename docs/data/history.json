@@ -1,0 +1,54 @@
+{
+  "built_at": "2026-12-12T15:55:32+09:00",
+  "commits": [
+    {
+      "sha": "240be817ca7ff447c73b3ff9ace6ea320846a5a3",
+      "short_sha": "240be81",
+      "date": "2026-12-12T15:55:32+09:00",
+      "subject": "Initial import: 8 PPC guidelines & Q&A",
+      "files": [
+        {
+          "path": "guidelines/ppc/appi_qa.md",
+          "added": 4651,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_administrative.md",
+          "added": 1256,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_anonymous.md",
+          "added": 870,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_ninteidantai.md",
+          "added": 604,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_offshore.md",
+          "added": 1048,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_thirdparty.md",
+          "added": 737,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/guidelines_tsusoku.md",
+          "added": 3137,
+          "deleted": 0
+        },
+        {
+          "path": "guidelines/ppc/koutekibumon_qa.md",
+          "added": 1794,
+          "deleted": 0
+        }
+      ],
+      "diff_excerpt": ""
+    }
+  ]
+}
