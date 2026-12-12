@@ -52,7 +52,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         run: |
           python3 scripts/build_site.py
-          git add docs/data/ docs/raw/ docs/feed.xml docs/llms.txt
+          git add docs/data/ docs/raw/ docs/feed.xml docs/llms.txt docs/sitemap.xml docs/robots.txt
           if [ -n "$(git status --porcelain docs/)" ]; then
             git commit --amend --no-edit
           fi

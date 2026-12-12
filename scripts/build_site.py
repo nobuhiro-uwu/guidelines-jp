@@ -14,6 +14,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_BASE_URL = "https://nobuhiro-uwu.github.io/guidelines-jp"
 SOURCES_PATH = ROOT / "sources.json"
 STATE_PATH = ROOT / "data" / "state.json"
 REVISIONS_PATH = ROOT / "data" / "official_revisions.json"
@@ -690,6 +691,27 @@ def main() -> int:
     (DOCS_DIR / "llms.txt").write_text("\n".join(llms_lines), encoding="utf-8")
 
     (DOCS_DIR / "feed.xml").write_text(build_rss(catalog, history), encoding="utf-8")
+
+    # SEO 用 sitemap.xml と robots.txt を生成
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d")
+    sitemap_urls = [
+        (f"{SITE_BASE_URL}/", "1.0", "daily"),
+        (f"{SITE_BASE_URL}/llms.txt", "0.7", "daily"),
+    ]
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(
+            f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+            for u, prio, freq in sitemap_urls
+        )
+        + "\n</urlset>\n"
+    )
+    (DOCS_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    (DOCS_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
     print(f"Built site data: {len(catalog_docs)} docs, {len(search_entries)} sections, {len(history)} commits.")
     return 0

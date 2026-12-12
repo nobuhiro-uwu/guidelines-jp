@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nobuhiro-uwu.github.io/guidelines-jp/sitemap.xml
