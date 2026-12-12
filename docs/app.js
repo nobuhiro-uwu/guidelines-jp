@@ -2,16 +2,22 @@
   const GROUPS = [
     {
       key: "business_core",
+      num: "01",
+      short: "事業をする人向け（基本）",
       title: "事業をする人・企業向け（まず見る2冊）",
       desc: "個人情報の扱い方の基本と、現場でよく迷う質問への回答です。",
     },
     {
       key: "business_specific",
+      num: "02",
+      short: "特定の場面（事業者向け）",
       title: "特定の場面で使うルール（事業者向け）",
       desc: "海外サービスの利用、他社とのデータ受け渡し、データ加工などの個別ルールです。",
     },
     {
       key: "public_sector",
+      num: "03",
+      short: "自治体・官公庁・学校向け",
       title: "自治体・官公庁・公立学校向け",
       desc: "行政機関や独立行政法人等が個人情報を扱う際の基準と Q&A です。",
     },
@@ -185,7 +191,17 @@
     const container = $("directoryContainer");
     const docs = state.catalog.documents;
 
-    container.innerHTML = GROUPS.map((g) => {
+    const jumpHtml = `
+      <nav class="directory-jump" aria-label="立場から選ぶ">
+        <span class="hint-label">立場から選ぶ</span>
+        ${GROUPS.map(
+          (g) =>
+            `<button type="button" class="jump-link" data-group="group-${escapeHtml(g.key)}"><span class="jump-num">${escapeHtml(g.num)}</span>${escapeHtml(g.short)}</button>`
+        ).join("")}
+      </nav>
+    `;
+
+    const groupsHtml = GROUPS.map((g) => {
       const items = docs.filter((d) => d.audience_group === g.key);
       if (!items.length) return "";
       const rows = items
@@ -210,13 +226,27 @@
         .join("");
 
       return `
-        <div class="group-block">
-          <h2 class="group-heading">${escapeHtml(g.title)}</h2>
-          <p class="group-desc">${escapeHtml(g.desc)}</p>
+        <div class="group-block" id="group-${escapeHtml(g.key)}">
+          <div class="group-header">
+            <span class="group-num">${escapeHtml(g.num)}</span>
+            <div class="group-header-text">
+              <h2 class="group-heading">${escapeHtml(g.title)}</h2>
+              <p class="group-desc">${escapeHtml(g.desc)}</p>
+            </div>
+          </div>
           <div class="doc-list">${rows}</div>
         </div>
       `;
     }).join("");
+
+    container.innerHTML = jumpHtml + groupsHtml;
+
+    container.querySelectorAll(".jump-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.group);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     container.querySelectorAll(".doc-row").forEach((row) => {
       const btn = row.querySelector(".open-doc-btn");
