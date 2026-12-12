@@ -16,10 +16,156 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT / "sources.json"
 STATE_PATH = ROOT / "data" / "state.json"
+REVISIONS_PATH = ROOT / "data" / "official_revisions.json"
+STATUTES_DIR = ROOT / "data" / "statutes"
 DOCS_DIR = ROOT / "docs"
 DATA_DIR = DOCS_DIR / "data"
 DOCS_DATA_DIR = DATA_DIR / "docs"
 RAW_DIR = DOCS_DIR / "raw"
+
+STATUTE_META = {
+    "act": {
+        "key": "act",
+        "label": "個人情報保護法",
+        "full_title": "個人情報の保護に関する法律",
+        "law_id": "415AC0000000057",
+        "egov_url": "https://laws.e-gov.go.jp/law/415AC0000000057",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/act/415/415AC0000000057.md",
+    },
+    "order": {
+        "key": "order",
+        "label": "個人情報保護法施行令",
+        "full_title": "個人情報の保護に関する法律施行令",
+        "law_id": "415CO0000000507",
+        "egov_url": "https://laws.e-gov.go.jp/law/415CO0000000507",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/cabinet-order/415/415CO0000000507.md",
+    },
+    "rule": {
+        "key": "rule",
+        "label": "個人情報保護法施行規則",
+        "full_title": "個人情報の保護に関する法律施行規則",
+        "law_id": "428M60020000003",
+        "egov_url": "https://laws.e-gov.go.jp/law/428M60020000003",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/rule/428/428M60020000003.md",
+    },
+}
+
+
+def kanji_to_int(text: str) -> int | None:
+    """日本の法令の漢数字（例: 二十七、百六十六、十）を整数へ変換。"""
+    s = text.strip().translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+    if s.isdigit():
+        return int(s)
+    digits = {"〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    units = {"十": 10, "百": 100, "千": 1000}
+    total = 0
+    cur = 0
+    for ch in s:
+        if ch in digits:
+            cur = digits[ch]
+        elif ch in units:
+            u = units[ch]
+            total += (cur if cur > 0 else 1) * u
+            cur = 0
+        else:
+            return None
+    total += cur
+    return total if total > 0 else None
+
+
+def parse_article_key(heading: str) -> str | None:
+    """'第二十七条（第三者提供の制限）' や '第十七条の二（...）' から '27' / '17-2' を抽出。"""
+    m = re.match(r"^第([〇零一二三四五六七八九十百千0-9０-９]+)条(?:の([〇零一二三四五六七八九十百千0-9０-９]+))?(?:の([〇零一二三四五六七八九十百千0-9０-９]+))?", heading.strip())
+    if not m:
+        return None
+    parts: list[str] = []
+    for g in m.groups():
+        if g is None:
+            continue
+        n = kanji_to_int(g)
+        if n is None:
+            return None
+        parts.append(str(n))
+    return "-".join(parts) if parts else None
+
+
+def build_statutes_payload() -> dict:
+    """data/statutes/*.md から条文辞書を構築する。"""
+    laws_meta: dict[str, dict] = {}
+    articles: dict[str, dict] = {}
+
+    if not STATUTES_DIR.exists():
+        return {"laws": laws_meta, "articles": articles}
+
+    for key, info in STATUTE_META.items():
+        path = STATUTES_DIR / f"{key}_{info['law_id']}.md"
+        if not path.exists():
+            continue
+        raw = path.read_text(encoding="utf-8")
+        enforced = ""
+        law_num = ""
+        body = raw
+        if raw.startswith("---\n"):
+            end = raw.find("\n---\n", 4)
+            if end != -1:
+                fm = raw[4:end]
+                body = raw[end + 5:]
+                m_enf = re.search(r'enforced:\s*"?([0-9-]+)"?', fm)
+                if m_enf:
+                    enforced = m_enf.group(1)
+                m_num = re.search(r'law_num:\s*"([^"]+)"', fm)
+                if m_num:
+                    law_num = m_num.group(1)
+
+        laws_meta[key] = {
+            **info,
+            "law_num": law_num,
+            "enforced": enforced,
+        }
+
+        # 本則のみを対象（附則の同名条文で上書きされないようにする）
+        cur_heading = ""
+        cur_lines: list[str] = []
+        in_fusoku = False
+
+        def flush_article():
+            if not cur_heading or in_fusoku:
+                return
+            art_num = parse_article_key(cur_heading)
+            if not art_num:
+                return
+            art_id = f"{key}:{art_num}"
+            if art_id not in articles:
+                articles[art_id] = {
+                    "law_key": key,
+                    "article_num": art_num,
+                    "heading": cur_heading,
+                    "body": "\n".join(cur_lines).strip(),
+                }
+
+        for line in body.splitlines():
+            if re.match(r"^#{1,3}\s+附\s*則", line):
+                flush_article()
+                in_fusoku = True
+                cur_heading = ""
+                cur_lines = []
+                continue
+            if in_fusoku:
+                continue
+            m_art = re.match(r"^#{2,6}\s+(第[〇零一二三四五六七八九十百千0-9０-９]+条.*)$", line)
+            if m_art:
+                flush_article()
+                cur_heading = m_art.group(1).strip()
+                cur_lines = []
+            elif re.match(r"^#{1,6}\s+", line):
+                flush_article()
+                cur_heading = ""
+                cur_lines = []
+            elif cur_heading:
+                cur_lines.append(line)
+        flush_article()
+
+    return {"laws": laws_meta, "articles": articles}
 
 
 def parse_markdown_sections(md_text: str) -> tuple[dict[str, str], list[dict]]:
@@ -212,6 +358,14 @@ def build_rss(catalog: dict, history: list[dict]) -> str:
 def main() -> int:
     cfg = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"documents": {}}
+    official_revisions = (
+        json.loads(REVISIONS_PATH.read_text(encoding="utf-8")) if REVISIONS_PATH.exists() else []
+    )
+    latest_rev_by_doc: dict[str, dict] = {}
+    for rev in official_revisions:
+        did = rev.get("doc_id", "")
+        if did and did not in latest_rev_by_doc:
+            latest_rev_by_doc[did] = rev
     built_at = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -244,6 +398,7 @@ def main() -> int:
             "doc_type": src.get("doc_type", "guideline"),
             "output_path": src["output_path"],
             "revision_note": meta.get("revision_note") or st.get("revision_note", ""),
+            "latest_revision_pdf": latest_rev_by_doc.get(src["id"]),
             "chars": len(md_text),
             "sections_count": len(sections),
             "last_checked_at": st.get("last_checked_at", built_at),
@@ -298,7 +453,28 @@ def main() -> int:
 
     history = collect_git_history()
     (DATA_DIR / "history.json").write_text(
-        json.dumps({"built_at": built_at, "commits": history}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            {
+                "built_at": built_at,
+                "commits": history,
+                "official_revisions": official_revisions,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+    statutes_payload = build_statutes_payload()
+    (DATA_DIR / "statutes.json").write_text(
+        json.dumps(
+            {
+                "built_at": built_at,
+                "source_note": "e-Gov法令検索（デジタル庁）をもとに構造化された Kohei-Wada/houritsu の最新データから条文を抽出。",
+                **statutes_payload,
+            },
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
 

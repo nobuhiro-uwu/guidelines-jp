@@ -857,6 +857,107 @@ input {
   color: var(--usuzumi);
   line-height: 1.8;
 }
+.reader-tip {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--hai);
+}
+
+/* 本文中のクリックできる条文参照リンク（静かな点線、hoverで朱の線＋綴じ面） */
+.statute-ref {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--sumi);
+  padding: 0 2px;
+  margin: 0;
+  border-bottom: 1px dotted var(--usuzumi);
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    border-bottom-color var(--dur-tap) var(--ease);
+}
+.statute-ref:hover {
+  background: var(--toji);
+  border-bottom: 1.5px solid var(--shu);
+}
+.statute-ref:active {
+  background: var(--kei);
+}
+
+/* 公式改定タイムラインのフィルタと行 */
+.revision-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 16px;
+}
+.rev-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 8px;
+  border-top: 1px solid var(--kei);
+  transition: background-color var(--dur-tap) var(--ease);
+}
+.rev-row:last-child {
+  border-bottom: 1px solid var(--kei);
+}
+.rev-row:hover {
+  background: var(--toji);
+}
+.rev-row-main {
+  min-width: 0;
+}
+.rev-row-meta {
+  font-size: 0.8rem;
+  color: var(--hai);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rev-row-title {
+  margin: 3px 0 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--sumi);
+}
+.rev-more-wrap {
+  margin-top: 12px;
+}
+
+/* 条文モーダル内の明朝組版 */
+.statute-dialog {
+  width: min(760px, 100%);
+}
+.statute-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 14px 4px 10px;
+  border-top: 1px solid var(--kei);
+  border-bottom: 1px solid var(--kei);
+  font-family: var(--mincho);
+  font-size: 0.98rem;
+  line-height: 1.92;
+  letter-spacing: 0.02em;
+  color: var(--sumi);
+}
+.statute-body p {
+  margin: 0 0 12px;
+}
+.statute-body ul {
+  margin: 0 0 12px;
+  padding-left: 1.4em;
+}
+.statute-foot {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--hai);
+  line-height: 1.6;
+}
 
 .reader-grid {
   display: grid;

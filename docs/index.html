@@ -97,9 +97,17 @@
       <div class="narrow-column">
         <h1 class="page-title">改定の記録</h1>
         <p class="page-lead">
-          公式ページを毎日確認し、本文に変更があったときだけ記録しています。どこが書き換わったかを新旧の差分で確認できます。
+          個人情報保護委員会が公表してきた公式の新旧対照表・更新資料（75件）と、本サイトで毎日検知する本文の差分記録をまとめています。
         </p>
         <p class="meta-line" id="updatesMetaLine">最終確認：読み込み中…</p>
+
+        <h2 class="section-heading">公式の改定・新旧対照表タイムライン</h2>
+        <div id="revisionFilters" class="revision-filters" role="group" aria-label="資料で絞り込み"></div>
+        <div id="officialRevisionsList" class="history-list">
+          <p class="muted-note">公式の改定履歴を読み込んでいます…</p>
+        </div>
+
+        <h2 class="section-heading">このサイトの自動差分記録（テキスト比較）</h2>
         <div id="historyList" class="history-list">
           <p class="muted-note">記録を読み込んでいます…</p>
         </div>
@@ -160,6 +168,9 @@
         <p id="readerKicker" class="reader-kicker"></p>
         <h1 id="readerTitle" class="reader-title"></h1>
         <p id="readerSourceNotice" class="reader-source-notice"></p>
+        <p id="readerTip" class="reader-tip">
+          本文中の点線が付いた条文番号（例：法第27条、規則第7条）をクリックすると、該当条文をその場で確認できます。
+        </p>
       </div>
 
       <div class="reader-grid">
@@ -184,6 +195,25 @@
       </p>
     </div>
   </footer>
+
+  <!-- 条文ポップアップダイアログ（houritsu / e-Gov 連携） -->
+  <div id="statuteModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog statute-dialog" role="dialog" aria-modal="true" aria-labelledby="statuteModalTitle">
+      <div class="modal-head">
+        <div>
+          <p id="statuteModalLaw" class="modal-sub" style="margin:0 0 4px;"></p>
+          <h2 id="statuteModalTitle" class="modal-title">条文</h2>
+        </div>
+        <button type="button" id="closeStatuteModalBtn" class="text-action" aria-label="閉じる">閉じる</button>
+      </div>
+      <div class="modal-actions">
+        <a id="statuteEgovLink" class="solid-action" href="#" target="_blank" rel="noopener">e-Gov 公式条文を開く ↗</a>
+        <a id="statuteHouritsuLink" class="text-action" href="#" target="_blank" rel="noopener">houritsu で改正履歴を見る ↗</a>
+      </div>
+      <div id="statuteModalBody" class="statute-body"></div>
+      <p id="statuteModalFoot" class="statute-foot"></p>
+    </div>
+  </div>
 
   <!-- 原文テキスト（Markdown）閲覧ダイアログ（UTF-8で確実に表示・コピー・保存） -->
   <div id="rawModalBackdrop" class="modal-backdrop" hidden>

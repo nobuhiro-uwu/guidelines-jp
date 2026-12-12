@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-12T16:53:36+09:00",
+  "built_at": "2026-12-12T17:02:15+09:00",
   "commits": [
     {
       "sha": "240be817ca7ff447c73b3ff9ace6ea320846a5a3",
@@ -49,6 +49,758 @@
         }
       ],
       "diff_excerpt": ""
+    }
+  ],
+  "official_revisions": [
+    {
+      "doc_id": "statute",
+      "doc_label": "法律・政令・規則",
+      "date": "2026-12-01",
+      "date_display": "令和8年12月1日",
+      "title": "令和８年12月１日施行版 新旧対照表",
+      "pdf_size": "85KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261201_sekourei_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-12-01",
+      "date_display": "令和8年12月1日",
+      "title": "ガイドライン（行政機関等編） 新旧対照表（最新版）",
+      "pdf_size": "156KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261201_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "statute",
+      "doc_label": "法律・政令・規則",
+      "date": "2026-11-02",
+      "date_display": "令和8年11月2日",
+      "title": "令和８年11月２日施行版 新旧対照表",
+      "pdf_size": "936KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261102_houritsu_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-koutekibumon-qa",
+      "doc_label": "行政機関等向け Q&A",
+      "date": "2026-11-02",
+      "date_display": "令和8年11月2日",
+      "title": "令和８年11月２日追加・更新",
+      "pdf_size": "437KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261102_koutekibumon_qa_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-11-02",
+      "date_display": "令和8年11月2日",
+      "title": "令和８年11月２日 行政機関等編新旧対照表",
+      "pdf_size": "75KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261102_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-10-30",
+      "date_display": "令和8年10月30日",
+      "title": "令和８年10月30日 行政機関等編新旧対照表",
+      "pdf_size": "71KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261030_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2026-10-30",
+      "date_display": "令和8年10月30日",
+      "title": "Q＆Aの追加・更新（令和８年10月30日）",
+      "pdf_size": "98KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261030_appi_qa_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-10-01",
+      "date_display": "令和8年10月1日",
+      "title": "令和８年10月１日 行政機関等編新旧対照表",
+      "pdf_size": "274KB",
+      "url": "https://www.ppc.go.jp/files/pdf/261001_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-09-30",
+      "date_display": "令和8年9月30日",
+      "title": "令和８年９月30日 行政機関等編新旧対照表",
+      "pdf_size": "152KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260930_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-07-31",
+      "date_display": "令和8年7月31日",
+      "title": "令和８年７月31日 行政機関等編新旧対照表",
+      "pdf_size": "122KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260731_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2026-06-14",
+      "date_display": "令和8年6月14日",
+      "title": "ガイドライン（通則編） 新旧対照表（最新版）",
+      "pdf_size": "186KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260614_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-koutekibumon-qa",
+      "doc_label": "行政機関等向け Q&A",
+      "date": "2026-04-01",
+      "date_display": "令和8年4月1日",
+      "title": "令和８年４月１日追加・更新",
+      "pdf_size": "1096KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260401_koutekibumon_qa_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2026-04-01",
+      "date_display": "令和8年4月1日",
+      "title": "令和８年４月１日 通則編新旧対照表",
+      "pdf_size": "436KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260401_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2026-04-01",
+      "date_display": "令和8年4月1日",
+      "title": "仮名加工情報・匿名加工情報編 新旧対照表（最新版）",
+      "pdf_size": "213KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260401_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2026-04-01",
+      "date_display": "令和8年4月1日",
+      "title": "令和８年４月１日 行政機関等編新旧対照表",
+      "pdf_size": "251KB",
+      "url": "https://www.ppc.go.jp/files/pdf/260401_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-koutekibumon-qa",
+      "doc_label": "行政機関等向け Q&A",
+      "date": "2025-12-12",
+      "date_display": "令和7年12月12日",
+      "title": "令和７年12月12日追加・更新",
+      "pdf_size": "757KB",
+      "url": "https://www.ppc.go.jp/files/pdf/251212_koutekibumon_qa_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2025-12-12",
+      "date_display": "令和7年12月12日",
+      "title": "外国にある第三者への提供編 新旧対照表（最新版）",
+      "pdf_size": "72KB",
+      "url": "https://www.ppc.go.jp/files/pdf/251212_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-ninteidantai",
+      "doc_label": "認定個人情報保護団体編",
+      "date": "2025-12-12",
+      "date_display": "令和7年12月12日",
+      "title": "認定個人情報保護団体編 新旧対照表（最新版）",
+      "pdf_size": "71KB",
+      "url": "https://www.ppc.go.jp/files/pdf/251212_nintei_dantai_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2025-12-12",
+      "date_display": "令和7年12月12日",
+      "title": "令和７年12月12日 行政機関等編新旧対照表",
+      "pdf_size": "174KB",
+      "url": "https://www.ppc.go.jp/files/pdf/251212_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2025-10-01",
+      "date_display": "令和7年10月1日",
+      "title": "令和７年10月１日 行政機関等編新旧対照表",
+      "pdf_size": "214KB",
+      "url": "https://www.ppc.go.jp/files/pdf/251001_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2025-07-01",
+      "date_display": "令和7年7月1日",
+      "title": "Q＆Aの追加・更新（令和７年７月１日）",
+      "pdf_size": "218KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250701_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2025-06-17",
+      "date_display": "令和7年6月17日",
+      "title": "Q＆Aの追加・更新（令和７年６月17日）",
+      "pdf_size": "136KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250617_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2025-06-01",
+      "date_display": "令和7年6月1日",
+      "title": "令和７年６月１日 通則編新旧対照表",
+      "pdf_size": "184KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250601_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-ninteidantai",
+      "doc_label": "認定個人情報保護団体編",
+      "date": "2025-06-01",
+      "date_display": "令和7年6月1日",
+      "title": "令和７年６月１日 認定個人情報保護団体編新旧対照表",
+      "pdf_size": "167KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250601_nintei_dantai_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2025-06-01",
+      "date_display": "令和7年6月1日",
+      "title": "令和７年６月１日 行政機関等編新旧対照表",
+      "pdf_size": "174KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250601_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2025-06-01",
+      "date_display": "令和7年6月",
+      "title": "Q＆Aの追加・更新（令和７年６月）",
+      "pdf_size": "216KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2506_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2025-04-01",
+      "date_display": "令和7年4月1日",
+      "title": "令和７年４月１日 通則編新旧対照表",
+      "pdf_size": "436KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250401_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2025-04-01",
+      "date_display": "令和7年4月1日",
+      "title": "令和７年４月１日 外国にある第三者への提供編新旧対照表",
+      "pdf_size": "362KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250401_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2025-04-01",
+      "date_display": "令和7年4月1日",
+      "title": "令和７年４月１日 行政機関等編新旧対照表",
+      "pdf_size": "548KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250401_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2025-03-24",
+      "date_display": "令和7年3月24日",
+      "title": "令和７年３月24日 通則編新旧対照表",
+      "pdf_size": "201KB",
+      "url": "https://www.ppc.go.jp/files/pdf/250324_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2024-12-02",
+      "date_display": "令和6年12月2日",
+      "title": "令和６年12月２日 通則編新旧対照表",
+      "pdf_size": "433KB",
+      "url": "https://www.ppc.go.jp/files/pdf/241202_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2024-12-02",
+      "date_display": "令和6年12月2日",
+      "title": "令和６年12月２日仮名加工情報・匿名加工情報新旧対照表",
+      "pdf_size": "302KB",
+      "url": "https://www.ppc.go.jp/files/pdf/241202_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2024-12-01",
+      "date_display": "令和6年12月",
+      "title": "Q＆Aの追加・更新（令和６年12月）",
+      "pdf_size": "273KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2412_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2024-11-27",
+      "date_display": "令和6年11月27日",
+      "title": "令和６年11月27日 行政機関等編新旧対照表",
+      "pdf_size": "375KB",
+      "url": "https://www.ppc.go.jp/files/pdf/241127_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2024-04-01",
+      "date_display": "令和6年4月1日",
+      "title": "令和６年４月１日 通則編新旧対照表",
+      "pdf_size": "188KB",
+      "url": "https://www.ppc.go.jp/files/pdf/240401_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-thirdparty",
+      "doc_label": "第三者提供時の確認・記録義務編",
+      "date": "2024-04-01",
+      "date_display": "令和6年4月1日",
+      "title": "第三者提供時の確認・記録義務編 新旧対照表（最新版）",
+      "pdf_size": "63KB",
+      "url": "https://www.ppc.go.jp/files/pdf/240401_guidelines03_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2024-04-01",
+      "date_display": "令和6年4月1日",
+      "title": "令和６年４月１日仮名加工情報・匿名加工情報新旧対照表",
+      "pdf_size": "159KB",
+      "url": "https://www.ppc.go.jp/files/pdf/231227_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2024-04-01",
+      "date_display": "令和6年4月1日",
+      "title": "令和６年４月１日 行政機関等編新旧対照表",
+      "pdf_size": "80KB",
+      "url": "https://www.ppc.go.jp/files/pdf/240401_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-koutekibumon-qa",
+      "doc_label": "行政機関等向け Q&A",
+      "date": "2024-03-26",
+      "date_display": "令和6年3月26日",
+      "title": "令和６年３月26日追加・更新",
+      "pdf_size": "678KB",
+      "url": "https://www.ppc.go.jp/files/pdf/202403_koutekibumon_qa_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2024-03-01",
+      "date_display": "令和6年3月",
+      "title": "Q＆Aの追加・更新（令和６年３月）",
+      "pdf_size": "130KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2403_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2023-12-27",
+      "date_display": "令和5年12月27日",
+      "title": "令和５年12月27日 通則編新旧対照表",
+      "pdf_size": "96KB",
+      "url": "https://www.ppc.go.jp/files/pdf/231227_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2023-12-27",
+      "date_display": "令和5年12月27日",
+      "title": "令和５年12月27日 外国にある第三者への提供編新旧対照表",
+      "pdf_size": "105KB",
+      "url": "https://www.ppc.go.jp/files/pdf/231227_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2023-12-27",
+      "date_display": "令和5年12月27日",
+      "title": "令和５年12月27日 行政機関等編新旧対照表",
+      "pdf_size": "81KB",
+      "url": "https://www.ppc.go.jp/files/pdf/231227_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2023-12-01",
+      "date_display": "令和5年12月",
+      "title": "Q＆Aの追加・更新（令和５年12月）",
+      "pdf_size": "66KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2312_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2023-05-01",
+      "date_display": "令和5年5月",
+      "title": "Q＆Aの追加・更新（令和５年５月）",
+      "pdf_size": "172KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2305_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2023-04-01",
+      "date_display": "令和5年4月1日",
+      "title": "令和５年４月１日 通則編新旧対照表",
+      "pdf_size": "820KB",
+      "url": "https://www.ppc.go.jp/files/pdf/230401_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2023-04-01",
+      "date_display": "令和5年4月1日",
+      "title": "令和５年４月１日 行政機関等編新旧対照表",
+      "pdf_size": "203KB",
+      "url": "https://www.ppc.go.jp/files/pdf/230401_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2023-04-01",
+      "date_display": "令和5年4月",
+      "title": "Q＆Aの追加・更新（令和５年４月）",
+      "pdf_size": "142KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2304_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日 通則編新旧対照表",
+      "pdf_size": "149KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-thirdparty",
+      "doc_label": "第三者提供時の確認・記録義務編",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日 第三者提供時の確認・記録義務編新旧対照表",
+      "pdf_size": "244KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_guidelines03_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日外国にある第三者への提供編新旧対照表",
+      "pdf_size": "248KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-ninteidantai",
+      "doc_label": "認定個人情報保護団体編",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日 認定個人情報保護団体編新旧対照表",
+      "pdf_size": "494KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_nintei_dantai_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日 仮名加工情報・匿名加工情報編新旧対照表",
+      "pdf_size": "240KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2022-09-08",
+      "date_display": "令和4年9月8日",
+      "title": "令和４年９月８日 行政機関等編新旧対照表",
+      "pdf_size": "181KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220908_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2022-05-11",
+      "date_display": "令和4年5月11日",
+      "title": "令和４年５月11日 仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー制度編ー新旧対照表",
+      "pdf_size": "126KB",
+      "url": "https://www.ppc.go.jp/files/pdf/report_office_seido_sinkyu2205.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2022-05-11",
+      "date_display": "令和4年5月11日",
+      "title": "令和４年５月11日 仮名加工情報・匿名加工情報 信頼ある個人情報の利活用に向けてー事例編ー新旧対照表",
+      "pdf_size": "122KB",
+      "url": "https://www.ppc.go.jp/files/pdf/report_office_zirei_shinkyu2205.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2022-05-01",
+      "date_display": "令和4年5月",
+      "title": "Q＆Aの追加・更新（令和４年５月）",
+      "pdf_size": "144KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2205_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-koutekibumon-qa",
+      "doc_label": "行政機関等向け Q&A",
+      "date": "2022-04-28",
+      "date_display": "令和4年4月28日",
+      "title": "令和４年４月28日追加・更新",
+      "pdf_size": "663KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220428_koutekibumon_qa_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-administrative",
+      "doc_label": "ガイドライン（行政機関等編）",
+      "date": "2022-04-28",
+      "date_display": "令和4年4月28日",
+      "title": "令和４年４月28日 行政機関等編新旧対照表",
+      "pdf_size": "743KB",
+      "url": "https://www.ppc.go.jp/files/pdf/220428_koutekibumon_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-appi-qa",
+      "doc_label": "よくある質問（事業者向け Q&A）",
+      "date": "2022-04-01",
+      "date_display": "令和4年4月",
+      "title": "Q&Aの追加・更新（令和４年4月）",
+      "pdf_size": "455KB",
+      "url": "https://www.ppc.go.jp/files/pdf/2204_APPI_QA_tsuikakoushin.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2021-10-29",
+      "date_display": "令和3年10月29日",
+      "title": "令和3年10月29日 通則編新旧対照表",
+      "pdf_size": "1254KB",
+      "url": "https://www.ppc.go.jp/files/pdf/211116_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-thirdparty",
+      "doc_label": "第三者提供時の確認・記録義務編",
+      "date": "2021-10-29",
+      "date_display": "令和3年10月29日",
+      "title": "令和３年10月29日 第三者提供時の確認・記録義務編新旧対照表（令和3年11月17日更新）",
+      "pdf_size": "709KB",
+      "url": "https://www.ppc.go.jp/files/pdf/211116_guidelines03_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2021-10-29",
+      "date_display": "令和3年10月29日",
+      "title": "令和３年10月29日外国にある第三者への提供編新旧対照表 （令和３年11月17日更新）",
+      "pdf_size": "564KB",
+      "url": "https://www.ppc.go.jp/files/pdf/211116_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-ninteidantai",
+      "doc_label": "認定個人情報保護団体編",
+      "date": "2021-10-29",
+      "date_display": "令和3年10月29日",
+      "title": "令和3年10月29日 認定個人情報保護団体編新旧対照表",
+      "pdf_size": "433KB",
+      "url": "https://www.ppc.go.jp/files/pdf/211029_nintei_dantai_guidelines_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2021-10-29",
+      "date_display": "令和3年10月29日",
+      "title": "令和３年10月29日 仮名加工情報・匿名加工情報編新旧対照表",
+      "pdf_size": "532KB",
+      "url": "https://www.ppc.go.jp/files/pdf/211116_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2021-08-02",
+      "date_display": "令和3年8月2日",
+      "title": "令和3年8月2日 通則編新旧対照表",
+      "pdf_size": "1932KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210802_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-thirdparty",
+      "doc_label": "第三者提供時の確認・記録義務編",
+      "date": "2021-08-02",
+      "date_display": "令和3年8月2日",
+      "title": "令和3年8月2日 第三者提供時の確認・記録義務編新旧対照表",
+      "pdf_size": "372KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210802_guidelines03_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2021-08-02",
+      "date_display": "令和3年8月2日",
+      "title": "令和3年8月2日 外国にある第三者への提供編新旧対照表",
+      "pdf_size": "842KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210802_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-anonymous",
+      "doc_label": "仮名加工情報・匿名加工情報編",
+      "date": "2021-08-02",
+      "date_display": "令和3年8月2日",
+      "title": "令和３年８月２日 匿名加工情報編新旧対照表",
+      "pdf_size": "731KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210802_guidelines04_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2021-01-01",
+      "date_display": "令和3年1月1日",
+      "title": "令和3年1月1日 通則編新旧対照表",
+      "pdf_size": "111KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210101_guidlines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2021-01-01",
+      "date_display": "令和3年1月1日",
+      "title": "令和3年1月1日 外国にある第三者への提供編新旧対照表",
+      "pdf_size": "110KB",
+      "url": "https://www.ppc.go.jp/files/pdf/210101_guidlines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2020-10-01",
+      "date_display": "令和2年10月1日",
+      "title": "令和2年10月1日 通則編新旧対照表",
+      "pdf_size": "18KB",
+      "url": "https://www.ppc.go.jp/files/pdf/201001_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2020-09-01",
+      "date_display": "令和2年9月1日",
+      "title": "令和2年9月1日 通則編新旧対照表",
+      "pdf_size": "257KB",
+      "url": "https://www.ppc.go.jp/files/pdf/200901_guidelines01_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-offshore",
+      "doc_label": "外国にある第三者への提供編",
+      "date": "2019-01-23",
+      "date_display": "平成31年1月23日",
+      "title": "平成31年1月23日 外国にある第三者への提供編新旧対照表",
+      "pdf_size": "153KB",
+      "url": "https://www.ppc.go.jp/files/pdf/190123_guidelines02_shinkyu.pdf",
+      "source_org": "個人情報保護委員会"
+    },
+    {
+      "doc_id": "ppc-guidelines-tsusoku",
+      "doc_label": "ガイドライン（通則編）",
+      "date": "2017-03-31",
+      "date_display": "平成29年3月31日",
+      "title": "通則編及び匿名加工情報編の改正（平成29年３月31日）",
+      "pdf_size": "140KB",
+      "url": "https://www.ppc.go.jp/files/pdf/GL_shinkyu_290331.pdf",
+      "source_org": "個人情報保護委員会"
     }
   ]
 }

@@ -26,12 +26,12 @@ jobs:
       - name: Fetch and convert official guidelines
         run: python3 scripts/fetch_and_convert.py --sleep 1.0
 
-      - name: Check if guideline markdown files changed
+      - name: Check if guideline or statute files changed
         id: changes
         run: |
-          if [ -n "$(git status --porcelain guidelines/)" ]; then
+          if [ -n "$(git status --porcelain guidelines/ data/official_revisions.json data/statutes/)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            changed_files=$(git status --porcelain guidelines/ | awk '{print $2}' | paste -sd ", " -)
+            changed_files=$(git status --porcelain guidelines/ data/official_revisions.json data/statutes/ | awk '{print $2}' | paste -sd ", " -)
             echo "files=$changed_files" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "guidelines-jp-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add guidelines/ data/state.json
+          git add guidelines/ data/
           git commit -m "Update guidelines: ${{ steps.changes.outputs.files }}"
 
       - name: Rebuild static site data

@@ -23,6 +23,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT / "sources.json"
 STATE_PATH = ROOT / "data" / "state.json"
+REVISIONS_PATH = ROOT / "data" / "official_revisions.json"
+STATUTES_DIR = ROOT / "data" / "statutes"
+PPC_LEGAL_INDEX_URL = "https://www.ppc.go.jp/personalinfo/legal/"
+STATUTE_SOURCES = [
+    {
+        "key": "act",
+        "label": "個人情報保護法",
+        "full_title": "個人情報の保護に関する法律",
+        "law_id": "415AC0000000057",
+        "raw_url": "https://raw.githubusercontent.com/Kohei-Wada/houritsu/main/laws/act/415/415AC0000000057.md",
+        "egov_url": "https://laws.e-gov.go.jp/law/415AC0000000057",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/act/415/415AC0000000057.md",
+    },
+    {
+        "key": "order",
+        "label": "個人情報保護法施行令",
+        "full_title": "個人情報の保護に関する法律施行令",
+        "law_id": "415CO0000000507",
+        "raw_url": "https://raw.githubusercontent.com/Kohei-Wada/houritsu/main/laws/cabinet-order/415/415CO0000000507.md",
+        "egov_url": "https://laws.e-gov.go.jp/law/415CO0000000507",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/cabinet-order/415/415CO0000000507.md",
+    },
+    {
+        "key": "rule",
+        "label": "個人情報保護法施行規則",
+        "full_title": "個人情報の保護に関する法律施行規則",
+        "law_id": "428M60020000003",
+        "raw_url": "https://raw.githubusercontent.com/Kohei-Wada/houritsu/main/laws/rule/428/428M60020000003.md",
+        "egov_url": "https://laws.e-gov.go.jp/law/428M60020000003",
+        "houritsu_history_url": "https://github.com/Kohei-Wada/houritsu/commits/main/laws/rule/428/428M60020000003.md",
+    },
+]
 USER_AGENT = "guidelines-jp-bot/0.1 (+https://github.com/nobuhiro-uwu/guidelines-jp; civic-tech non-commercial archive)"
 
 
@@ -541,6 +573,126 @@ def save_state(state: dict):
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def zenkaku_to_hankaku_digits(s: str) -> str:
+    return s.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+
+
+def infer_revision_doc(href: str, label: str) -> tuple[str, str]:
+    low = href.lower()
+    if "guidelines01" in low or "guidlines01" in low or "通則編" in label:
+        return "ppc-guidelines-tsusoku", "ガイドライン（通則編）"
+    if "guidelines02" in low or "guidlines02" in low or "外国にある第三者" in label:
+        return "ppc-guidelines-offshore", "外国にある第三者への提供編"
+    if "guidelines03" in low or "guidlines03" in low or "確認・記録義務" in label:
+        return "ppc-guidelines-thirdparty", "第三者提供時の確認・記録義務編"
+    if "guidelines04" in low or "guidlines04" in low or "仮名加工" in label or "匿名加工" in label:
+        return "ppc-guidelines-anonymous", "仮名加工情報・匿名加工情報編"
+    if "nintei_dantai" in low or "認定個人情報保護団体" in label:
+        return "ppc-guidelines-ninteidantai", "認定個人情報保護団体編"
+    if "appi_qa" in low or "q＆a" in label.lower() or "q&a" in label.lower():
+        if "kouteki" in low or "行政機関" in label:
+            return "ppc-koutekibumon-qa", "行政機関等向け Q&A"
+        return "ppc-appi-qa", "よくある質問（事業者向け Q&A）"
+    if "koutekibumon_guidelines" in low or "行政機関等編" in label:
+        return "ppc-guidelines-administrative", "ガイドライン（行政機関等編）"
+    if "koutekibumon_qa" in low or "事務対応ガイド" in label:
+        return "ppc-koutekibumon-qa", "行政機関等向け Q&A"
+    if "houritsu" in low or "sekourei" in low or "kisoku" in low:
+        return "statute", "法律・政令・規則"
+    return "other", "その他・関連資料"
+
+
+def parse_revision_date(href: str, label: str) -> tuple[str, str]:
+    """和暦表記またはファイル名 YYMMDD から (sort_date YYYY-MM-DD, display_date) を返す。"""
+    norm = zenkaku_to_hankaku_digits(label)
+    m = re.search(r"(令和|平成)\s*(\d+|元)\s*年\s*(\d+)\s*月(?:\s*(\d+)\s*日)?", norm)
+    if m:
+        era, y_str, mo_str, d_str = m.group(1), m.group(2), m.group(3), m.group(4)
+        y_num = 1 if y_str == "元" else int(y_str)
+        west_y = (2018 + y_num) if era == "令和" else (1988 + y_num)
+        mo = int(mo_str)
+        day = int(d_str) if d_str else 1
+        disp = f"{era}{y_str}年{mo}月" + (f"{day}日" if d_str else "")
+        return f"{west_y:04d}-{mo:02d}-{day:02d}", disp
+
+    fn = Path(href).name
+    m2 = re.match(r"^(\d{2})(\d{2})(\d{2})_", fn)
+    if m2:
+        yy, mo, dd = int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
+        if 18 <= yy <= 40 and 1 <= mo <= 12 and 1 <= dd <= 31:
+            west_y = 2000 + yy
+            reiwa = west_y - 2018
+            disp = f"令和{reiwa}年{mo}月{dd}日" if reiwa >= 1 else f"{west_y}年{mo}月{dd}日"
+            return f"{west_y:04d}-{mo:02d}-{dd:02d}", disp
+
+    m3 = re.match(r"^(\d{2})(\d{2})_", fn)
+    if m3:
+        yy, mo = int(m3.group(1)), int(m3.group(2))
+        if 18 <= yy <= 40 and 1 <= mo <= 12:
+            west_y = 2000 + yy
+            reiwa = west_y - 2018
+            disp = f"令和{reiwa}年{mo}月" if reiwa >= 1 else f"{west_y}年{mo}月"
+            return f"{west_y:04d}-{mo:02d}-01", disp
+
+    return "0000-00-00", ""
+
+
+def fetch_official_revisions() -> list[dict]:
+    """PPC 法令・ガイドライン一覧ページから公式の新旧対照表・Q&A更新PDF一覧を抽出。"""
+    raw_html, _ = fetch_url(PPC_LEGAL_INDEX_URL)
+    seen_urls: set[str] = set()
+    items: list[dict] = []
+
+    for m in re.finditer(r'<a[^>]+href="(/files/pdf/[^"]+)"[^>]*>(.*?)</a>', raw_html, re.S):
+        href = m.group(1)
+        label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(m.group(2)))).strip()
+        if not any(k in href.lower() or k in label for k in ("shinkyu", "sinkyu", "tsuikakoushin", "新旧対照表", "追加・更新")):
+            continue
+        full_url = urllib.parse.urljoin(PPC_LEGAL_INDEX_URL, href)
+        if full_url in seen_urls:
+            continue
+        seen_urls.add(full_url)
+
+        doc_id, doc_label = infer_revision_doc(href, label)
+        if doc_id == "other":
+            continue
+        sort_date, date_disp = parse_revision_date(href, label)
+        # サイズ表記を分離
+        size_m = re.search(r"\(PDF\s*:\s*([^)]+)\)", label)
+        size_str = size_m.group(1).strip() if size_m else ""
+        clean_label = re.sub(r"\s*\(PDF\s*:[^)]+\)\s*", "", label).strip()
+        if clean_label == "新旧対照表":
+            clean_label = f"{doc_label} 新旧対照表（最新版）"
+
+        items.append({
+            "doc_id": doc_id,
+            "doc_label": doc_label,
+            "date": sort_date,
+            "date_display": date_disp,
+            "title": clean_label,
+            "pdf_size": size_str,
+            "url": full_url,
+            "source_org": "個人情報保護委員会",
+        })
+
+    items.sort(key=lambda x: (x["date"], x["doc_id"]), reverse=True)
+    REVISIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REVISIONS_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return items
+
+
+def fetch_statutes() -> list[str]:
+    """Kohei-Wada/houritsu から個人情報保護法・施行令・施行規則の最新 Markdown を取得して保存。"""
+    STATUTES_DIR.mkdir(parents=True, exist_ok=True)
+    fetched: list[str] = []
+    for st in STATUTE_SOURCES:
+        raw_md, _ = fetch_url(st["raw_url"])
+        out = STATUTES_DIR / f"{st['key']}_{st['law_id']}.md"
+        out.write_text(raw_md, encoding="utf-8")
+        fetched.append(st["key"])
+    return fetched
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch and convert official guidelines to Markdown.")
     parser.add_argument("--only", help="Comma-separated source IDs to process")
@@ -604,6 +756,20 @@ def main() -> int:
 
     state["updated_at"] = now_iso
     save_state(state)
+
+    if not args.only:
+        try:
+            time.sleep(args.sleep)
+            revs = fetch_official_revisions()
+            print(f"[revisions] Extracted {len(revs)} official revision PDFs from PPC index.", flush=True)
+        except Exception as e:
+            print(f"WARN revisions: {e}", file=sys.stderr)
+        try:
+            time.sleep(args.sleep)
+            st_keys = fetch_statutes()
+            print(f"[statutes] Fetched {len(st_keys)} related statutes from houritsu ({', '.join(st_keys)}).", flush=True)
+        except Exception as e:
+            print(f"WARN statutes: {e}", file=sys.stderr)
 
     print(f"\nDone. Changed: {len(changed_ids)}, Errors: {len(errors)}")
     if changed_ids:

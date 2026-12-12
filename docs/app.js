@@ -27,10 +27,13 @@
     catalog: null,
     searchIndex: null,
     history: null,
+    statutes: null,
     topics: [],
     featuredScenes: [],
     activeView: "search",
     searchScope: "all",
+    revisionFilter: "all",
+    revisionLimit: 20,
     lastHits: [],
     lastQuery: "",
     currentDoc: null,
@@ -73,15 +76,46 @@
     });
   }
 
-  function renderInlineMd(text) {
+  function toHalfDigits(str) {
+    return str.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  }
+
+  function linkifyStatutes(escapedHtml) {
+    if (!state.statutes || !state.statutes.articles) return escapedHtml;
+    const articles = state.statutes.articles;
+    // HTML タグ内を壊さないよう、タグとテキストを分離してテキスト部分だけ置換
+    const parts = escapedHtml.split(/(<[^>]+>)/g);
+    const pattern = /(施行規則|規則|施行令|政令|法)\s*第\s*([0-9０-９]+)\s*条(?:\s*の\s*([0-9０-９]+))?(?:\s*第\s*[0-9０-９]+\s*項)?/g;
+    return parts
+      .map((part) => {
+        if (part.startsWith("<")) return part;
+        return part.replace(pattern, (full, prefix, numRaw, subRaw) => {
+          const lawKey =
+            prefix === "法"
+              ? "act"
+              : prefix === "施行令" || prefix === "政令"
+              ? "order"
+              : "rule";
+          const n = toHalfDigits(numRaw);
+          const sub = subRaw ? `-${toHalfDigits(subRaw)}` : "";
+          const artId = `${lawKey}:${n}${sub}`;
+          if (!articles[artId]) return full;
+          return `<button type="button" class="statute-ref" data-statute-id="${escapeHtml(artId)}" title="クリックして条文を表示">${full}</button>`;
+        });
+      })
+      .join("");
+  }
+
+  function renderInlineMd(text, enableStatuteLinks = false) {
     let s = escapeHtml(text);
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/&lt;br&gt;/g, "<br>");
+    if (enableStatuteLinks) s = linkifyStatutes(s);
     return s;
   }
 
-  function renderSimpleMarkdown(md) {
+  function renderSimpleMarkdown(md, enableStatuteLinks = false) {
     if (!md) return "";
     const lines = md.split("\n");
     const out = [];
@@ -98,9 +132,9 @@
           bodyRows.push(lines[i].trim().slice(1, -1).split("|").map((c) => c.trim()));
           i += 1;
         }
-        out.push("<table><thead><tr>" + headerCells.map((c) => `<th>${renderInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>");
+        out.push("<table><thead><tr>" + headerCells.map((c) => `<th>${renderInlineMd(c, enableStatuteLinks)}</th>`).join("") + "</tr></thead><tbody>");
         for (const r of bodyRows) {
-          out.push("<tr>" + r.map((c) => `<td>${renderInlineMd(c)}</td>`).join("") + "</tr>");
+          out.push("<tr>" + r.map((c) => `<td>${renderInlineMd(c, enableStatuteLinks)}</td>`).join("") + "</tr>");
         }
         out.push("</tbody></table>");
         continue;
@@ -109,7 +143,7 @@
       if (/^\s*-\s+/.test(line)) {
         out.push("<ul>");
         while (i < lines.length && /^\s*-\s+/.test(lines[i])) {
-          out.push(`<li>${renderInlineMd(lines[i].replace(/^\s*-\s+/, ""))}</li>`);
+          out.push(`<li>${renderInlineMd(lines[i].replace(/^\s*-\s+/, ""), enableStatuteLinks)}</li>`);
           i += 1;
         }
         out.push("</ul>");
@@ -119,7 +153,7 @@
       if (/^\s*\d+\.\s+/.test(line)) {
         out.push("<ol>");
         while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-          out.push(`<li>${renderInlineMd(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+          out.push(`<li>${renderInlineMd(lines[i].replace(/^\s*\d+\.\s+/, ""), enableStatuteLinks)}</li>`);
           i += 1;
         }
         out.push("</ol>");
@@ -142,7 +176,7 @@
         para.push(lines[i]);
         i += 1;
       }
-      out.push(`<p>${renderInlineMd(para.join("<br>"))}</p>`);
+      out.push(`<p>${renderInlineMd(para.join("<br>"), enableStatuteLinks)}</p>`);
     }
 
     return out.join("\n");
@@ -309,7 +343,83 @@
     return `<div class="diff-block">${lines.join("")}</div>`;
   }
 
+  function renderOfficialRevisions() {
+    const filterBox = $("revisionFilters");
+    const listBox = $("officialRevisionsList");
+    const revs = state.history?.official_revisions || [];
+
+    if (!revs.length) {
+      filterBox.innerHTML = "";
+      listBox.innerHTML = '<p class="muted-note">公式の新旧対照表データはまだ読み込まれていません。</p>';
+      return;
+    }
+
+    const filterChoices = [
+      { key: "all", label: `すべて（${revs.length}）` },
+      { key: "ppc-guidelines-tsusoku", label: "通則編" },
+      { key: "ppc-guidelines-offshore", label: "外国提供編" },
+      { key: "ppc-guidelines-thirdparty", label: "確認・記録編" },
+      { key: "ppc-guidelines-anonymous", label: "仮名・匿名" },
+      { key: "ppc-appi-qa", label: "事業者 Q&A" },
+      { key: "ppc-guidelines-administrative", label: "行政機関等編" },
+      { key: "ppc-koutekibumon-qa", label: "行政機関 Q&A" },
+      { key: "statute", label: "法律・政令" },
+    ];
+
+    filterBox.innerHTML = filterChoices
+      .map(
+        (c) =>
+          `<button type="button" class="scope-btn${state.revisionFilter === c.key ? " is-active" : ""}" data-rev-filter="${escapeHtml(c.key)}">${escapeHtml(c.label)}</button>`
+      )
+      .join("");
+
+    filterBox.querySelectorAll(".scope-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.revisionFilter = btn.dataset.revFilter;
+        state.revisionLimit = 20;
+        renderOfficialRevisions();
+      });
+    });
+
+    const filtered =
+      state.revisionFilter === "all"
+        ? revs
+        : revs.filter((r) => r.doc_id === state.revisionFilter);
+    const shown = filtered.slice(0, state.revisionLimit);
+
+    listBox.innerHTML =
+      shown
+        .map(
+          (r) => `
+            <div class="rev-row">
+              <div class="rev-row-main">
+                <div class="rev-row-meta">
+                  <span>${escapeHtml(r.date_display || r.date)}</span>
+                  <span>${escapeHtml(r.doc_label)}</span>
+                  ${r.pdf_size ? `<span>PDF ${escapeHtml(r.pdf_size)}</span>` : ""}
+                </div>
+                <p class="rev-row-title">${escapeHtml(r.title)}</p>
+              </div>
+              <a class="text-action" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">新旧対照表 PDF ↗</a>
+            </div>
+          `
+        )
+        .join("") +
+      (filtered.length > shown.length
+        ? `<div class="rev-more-wrap"><button type="button" id="showMoreRevsBtn" class="text-action">さらに表示（残り ${filtered.length - shown.length} 件）</button></div>`
+        : "");
+
+    const moreBtn = $("showMoreRevsBtn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => {
+        state.revisionLimit += 30;
+        renderOfficialRevisions();
+      });
+    }
+  }
+
   function renderHistory() {
+    renderOfficialRevisions();
     const list = $("historyList");
     if (state.catalog) {
       $("updatesMetaLine").textContent = `最終確認：${formatDateTimeJp(state.catalog.last_checked_at)}`;
@@ -351,9 +461,12 @@
     $("readerKicker").textContent = `${doc.org} · ${typeLabel}${doc.revision_note ? ` · ${doc.revision_note}` : ""}`;
     $("readerTitle").textContent = doc.title;
     $("readerSourceLink").href = doc.url;
+    const latestPdfHtml = doc.latest_revision_pdf
+      ? ` ／ <a href="${escapeHtml(doc.latest_revision_pdf.url)}" target="_blank" rel="noopener">最新の新旧対照表（公式PDF）↗</a>`
+      : "";
     $("readerSourceNotice").innerHTML =
       `出典：${escapeHtml(doc.org)}ウェブサイト（<a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">${escapeHtml(doc.url)}</a>）を加工して作成。` +
-      `<a href="${escapeHtml(doc.license_url)}" target="_blank" rel="noopener">${escapeHtml(doc.license)}</a>準拠（非公式）。`;
+      `<a href="${escapeHtml(doc.license_url)}" target="_blank" rel="noopener">${escapeHtml(doc.license)}</a>準拠（非公式）。${latestPdfHtml}`;
 
     renderToc(doc.sections, "");
     $("tocFilterInput").value = "";
@@ -363,12 +476,16 @@
         const tag = `h${Math.min(6, Math.max(2, sec.level))}`;
         return `
           <section class="doc-section" id="${escapeHtml(sec.id)}">
-            <${tag}>${escapeHtml(sec.heading)}</${tag}>
-            ${renderSimpleMarkdown(sec.content)}
+            <${tag}>${renderInlineMd(sec.heading, true)}</${tag}>
+            ${renderSimpleMarkdown(sec.content, true)}
           </section>
         `;
       })
       .join("");
+
+    $("readerArticle").querySelectorAll(".statute-ref").forEach((btn) => {
+      btn.addEventListener("click", () => openStatuteModal(btn.dataset.statuteId));
+    });
 
     window.location.hash = targetSecId ? `doc=${docId}&sec=${targetSecId}` : `doc=${docId}`;
     setupTocObserver();
@@ -427,6 +544,27 @@
         }
       });
     });
+  }
+
+  function openStatuteModal(statuteId) {
+    if (!state.statutes || !state.statutes.articles[statuteId]) return;
+    const art = state.statutes.articles[statuteId];
+    const law = state.statutes.laws[art.law_key];
+    $("statuteModalLaw").textContent =
+      `${law.full_title}${law.law_num ? `（${law.law_num}）` : ""}${law.enforced ? ` · ${law.enforced} 施行版` : ""}`;
+    $("statuteModalTitle").textContent = art.heading;
+    $("statuteEgovLink").href = law.egov_url;
+    $("statuteHouritsuLink").href = law.houritsu_history_url;
+    $("statuteModalBody").innerHTML = renderSimpleMarkdown(art.body, false);
+    $("statuteModalFoot").textContent =
+      "出典：e-Gov法令検索（デジタル庁）をもとに構造化された Kohei-Wada/houritsu の最新データから表示しています。公式の最新条文は e-Gov にてご確認ください。";
+    $("statuteModalBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeStatuteModal() {
+    $("statuteModalBackdrop").hidden = true;
+    document.body.style.overflow = "";
   }
 
   /* UTF-8 で確実に取得してサイト内モーダルに表示（ブラウザ直接開きによる文字化けを完全防止） */
@@ -885,8 +1023,15 @@
     $("rawModalBackdrop").addEventListener("click", (e) => {
       if (e.target === $("rawModalBackdrop")) closeRawModal();
     });
+    $("closeStatuteModalBtn").addEventListener("click", closeStatuteModal);
+    $("statuteModalBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("statuteModalBackdrop")) closeStatuteModal();
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !$("rawModalBackdrop").hidden) closeRawModal();
+      if (e.key === "Escape") {
+        if (!$("rawModalBackdrop").hidden) closeRawModal();
+        if (!$("statuteModalBackdrop").hidden) closeStatuteModal();
+      }
     });
 
     $("copyRawBtn").addEventListener("click", async () => {
@@ -917,11 +1062,12 @@
   async function init() {
     setupEvents();
     try {
-      const [catRes, histRes, idxRes, topicRes] = await Promise.all([
+      const [catRes, histRes, idxRes, topicRes, statRes] = await Promise.all([
         fetch("./data/catalog.json"),
         fetch("./data/history.json"),
         fetch("./data/search_index.json"),
         fetch("./data/recommend_topics.json"),
+        fetch("./data/statutes.json"),
       ]);
       state.catalog = await catRes.json();
       state.history = await histRes.json();
@@ -929,6 +1075,7 @@
       const topicJson = await topicRes.json();
       state.topics = topicJson.topics || [];
       state.featuredScenes = topicJson.featured_scenes || [];
+      state.statutes = statRes.ok ? await statRes.json() : null;
 
       renderDirectory();
       renderDevFiles();
