@@ -135,12 +135,27 @@ input {
   color: var(--hai);
 }
 .site-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
 }
+.nav-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 1.5px;
+  background: var(--sumi);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform var(--dur-surface) var(--ease),
+    width var(--dur-surface) var(--ease),
+    opacity var(--dur-tap) var(--ease);
+}
 
-/* 既定状態では部品を描かないボタン群 */
+/* 既定状態では部品を描かないボタン群（押した手触りはしっかり返す） */
 .nav-link,
 .text-action,
 .scope-btn,
@@ -154,7 +169,10 @@ input {
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color var(--dur-tap) var(--ease), color var(--dur-tap) var(--ease);
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    color var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
 }
 .nav-link:hover,
 .text-action:hover,
@@ -164,11 +182,21 @@ input {
   color: var(--sumi);
   text-decoration: none;
 }
+.nav-link:active,
+.text-action:active,
+.scope-btn:active,
+.clear-btn:active {
+  transform: translateY(1px) scale(0.975);
+  background: var(--kei);
+}
 .nav-link.is-active,
 .scope-btn.is-active {
   background: var(--toji);
   color: var(--sumi);
   font-weight: 600;
+}
+.nav-link.is-active {
+  background: transparent;
 }
 
 /* 画面に1つだけの塗りボタン */
@@ -186,11 +214,17 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: opacity var(--dur-tap) var(--ease);
+  transition:
+    opacity var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
 }
 .solid-action:hover {
-  opacity: 0.84;
+  opacity: 0.86;
   text-decoration: none;
+}
+.solid-action:active {
+  transform: translateY(1px) scale(0.975);
+  opacity: 0.78;
 }
 
 /* メイン余白（画面高さに比例） */
@@ -199,11 +233,22 @@ input {
   padding-bottom: max(72px, 10vh);
 }
 
-.view-panel {
+.view-panel.is-entering {
   animation: surface-in var(--dur-surface) var(--ease) both;
 }
 
 @keyframes surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes item-rise {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -235,14 +280,34 @@ input {
   max-width: 46em;
 }
 
-/* 検索入力（静かな1本の欄） */
+/* 検索入力（静かな1本の欄。フォーカスすると墨線が左からスッと伸びる） */
 .search-field {
   margin-top: 28px;
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 1.5px solid var(--sumi);
+  border-bottom: 1px solid var(--kei);
   padding-bottom: 2px;
+}
+.search-field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--sumi);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-surface) var(--ease);
+  pointer-events: none;
+}
+.search-field:focus-within::after,
+.search-field.has-value::after {
+  transform: scaleX(1);
+}
+.search-field.is-pulsing::after {
+  background: var(--shu);
 }
 .search-input {
   width: 100%;
@@ -253,8 +318,15 @@ input {
   line-height: 1.6;
   outline: none;
 }
+.search-input:focus-visible {
+  outline: none;
+}
 .search-input::placeholder {
   color: var(--hai);
+  transition: opacity var(--dur-tap) var(--ease);
+}
+.search-input:focus::placeholder {
+  opacity: 0.55;
 }
 .clear-btn {
   position: absolute;
@@ -286,6 +358,7 @@ input {
   padding: 16px 20px;
   background: var(--toji);
   border-left: 2px solid var(--shu);
+  animation: surface-in var(--dur-surface) var(--ease) both;
 }
 .recommend-label {
   margin: 0 0 10px;
@@ -318,16 +391,21 @@ input {
   appearance: none;
   border: none;
   background: transparent;
-  padding: 0;
+  padding: 2px 0;
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--sumi);
   cursor: pointer;
   text-align: left;
+  transition: transform var(--dur-tap) var(--ease), color var(--dur-tap) var(--ease);
 }
 .recommend-doc-btn:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+  transform: translateX(2px);
+}
+.recommend-doc-btn:active {
+  transform: translateY(1px);
 }
 .recommend-reason {
   margin: 4px 0 0;
@@ -374,8 +452,23 @@ input {
   margin-top: 4px;
 }
 .hit-row {
-  padding: 18px 0;
+  padding: 18px 10px;
+  margin: 0 -10px;
   border-bottom: 1px solid var(--kei);
+  border-left: 2px solid transparent;
+  animation: item-rise var(--dur-surface) var(--ease) both;
+  animation-delay: var(--stagger, 0ms);
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    border-left-color var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
+}
+.hit-row:hover {
+  background: var(--toji);
+  border-left-color: var(--sumi);
+}
+.hit-row:active {
+  transform: translateY(1px);
 }
 .hit-meta {
   font-size: 0.8rem;
@@ -394,6 +487,10 @@ input {
   color: var(--sumi);
   cursor: pointer;
   line-height: 1.5;
+  transition: transform var(--dur-tap) var(--ease);
+}
+.hit-row:hover .hit-heading {
+  transform: translateX(2px);
 }
 .hit-heading:hover {
   text-decoration: underline;
@@ -440,16 +537,28 @@ input {
   justify-content: space-between;
   align-items: baseline;
   gap: 20px;
-  padding: 18px 8px;
+  padding: 18px 12px;
   border-bottom: 1px solid var(--kei);
-  transition: background-color var(--dur-tap) var(--ease);
+  border-left: 2px solid transparent;
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    border-left-color var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
 }
 .doc-row:hover {
   background: var(--toji);
+  border-left-color: var(--sumi);
+}
+.doc-row:active {
+  transform: translateY(1px);
 }
 .doc-row-main {
   min-width: 0;
   max-width: 42em;
+  transition: transform var(--dur-tap) var(--ease);
+}
+.doc-row:hover .doc-row-main {
+  transform: translateX(3px);
 }
 .doc-row-title-btn {
   appearance: none;
@@ -661,15 +770,30 @@ input {
   font-size: 0.81rem;
   line-height: 1.55;
   color: var(--usuzumi);
-  padding: 4px 6px;
-  border-radius: 5px;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  border-radius: 0 5px 5px 0;
   text-decoration: none;
   display: block;
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    color var(--dur-tap) var(--ease),
+    border-left-color var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
 }
 .toc-item:hover {
   background: var(--toji);
   color: var(--sumi);
   text-decoration: none;
+}
+.toc-item:active {
+  transform: translateY(1px);
+}
+.toc-item.is-current {
+  border-left-color: var(--sumi);
+  color: var(--sumi);
+  font-weight: 600;
+  background: var(--toji);
 }
 .toc-lv-3 { padding-left: 14px; }
 .toc-lv-4 { padding-left: 22px; }
@@ -689,6 +813,7 @@ input {
   margin-bottom: 24px;
   border-bottom: 1px solid var(--kei);
   scroll-margin-top: 24px;
+  transition: background-color var(--dur-surface) var(--ease);
 }
 .doc-section.is-highlighted {
   background: var(--toji);
@@ -697,6 +822,7 @@ input {
   margin-right: -18px;
   border-left: 2px solid var(--shu);
   border-bottom: none;
+  animation: surface-in var(--dur-surface) var(--ease) both;
 }
 .doc-section h2,
 .doc-section h3,
@@ -778,6 +904,17 @@ input {
   display: flex;
   flex-direction: column;
   padding: 20px 24px;
+  animation: modal-lift var(--dur-surface) var(--ease) both;
+}
+@keyframes modal-lift {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 .modal-head {
   display: flex;

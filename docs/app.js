@@ -29,6 +29,7 @@
     currentDoc: null,
     currentRawText: "",
     currentRawFilename: "",
+    tocObserver: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -140,15 +141,39 @@
     return out.join("\n");
   }
 
+  function updateNavIndicator() {
+    const indicator = $("navIndicator");
+    if (!indicator) return;
+    const active = document.querySelector(".site-nav .nav-link.is-active");
+    if (!active) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.opacity = "1";
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  function triggerEnterAnimation(el) {
+    if (!el) return;
+    el.classList.remove("is-entering");
+    void el.offsetWidth;
+    el.classList.add("is-entering");
+  }
+
   function switchView(viewName) {
     state.activeView = viewName;
     ["search", "updates", "about", "reader"].forEach((v) => {
       const panel = $(`view-${v}`);
-      if (panel) panel.hidden = v !== viewName;
+      if (!panel) return;
+      const show = v === viewName;
+      panel.hidden = !show;
+      if (show) triggerEnterAnimation(panel);
     });
     document.querySelectorAll(".nav-link").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.view === viewName);
     });
+    updateNavIndicator();
     if (viewName !== "reader" && window.location.hash.startsWith("#doc=")) {
       history.replaceState(null, "", "#top");
     }
@@ -193,8 +218,14 @@
       `;
     }).join("");
 
-    container.querySelectorAll(".open-doc-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openDocument(btn.dataset.docId));
+    container.querySelectorAll(".doc-row").forEach((row) => {
+      const btn = row.querySelector(".open-doc-btn");
+      if (!btn) return;
+      row.style.cursor = "pointer";
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        openDocument(btn.dataset.docId);
+      });
     });
   }
 
@@ -309,6 +340,7 @@
       .join("");
 
     window.location.hash = targetSecId ? `doc=${docId}&sec=${targetSecId}` : `doc=${docId}`;
+    setupTocObserver();
     if (targetSecId) {
       const el = document.getElementById(targetSecId);
       if (el) {
@@ -317,6 +349,28 @@
         setTimeout(() => el.classList.remove("is-highlighted"), 2600);
       }
     }
+  }
+
+  function setupTocObserver() {
+    if (state.tocObserver) {
+      state.tocObserver.disconnect();
+      state.tocObserver = null;
+    }
+    if (!("IntersectionObserver" in window)) return;
+    const sections = document.querySelectorAll("#readerArticle .doc-section");
+    if (!sections.length) return;
+    state.tocObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (!visible) return;
+        const id = visible.target.id;
+        document.querySelectorAll("#readerTocList .toc-item").forEach((a) => {
+          a.classList.toggle("is-current", a.dataset.sec === id);
+        });
+      },
+      { rootMargin: "-12% 0px -72% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => state.tocObserver.observe(s));
   }
 
   function renderToc(sections, query) {
@@ -333,7 +387,13 @@
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const el = document.getElementById(a.dataset.sec);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.classList.remove("is-highlighted");
+          void el.offsetWidth;
+          el.classList.add("is-highlighted");
+          setTimeout(() => el.classList.remove("is-highlighted"), 1800);
+        }
       });
     });
   }
@@ -554,6 +614,8 @@
     state.lastQuery = q;
     const sec = $("searchResultsSection");
     const dir = $("directorySection");
+    const field = document.querySelector(".search-field");
+    if (field) field.classList.toggle("has-value", Boolean(q));
     $("searchClearBtn").hidden = !q;
     $("copyForAiStatus").textContent = "";
 
@@ -640,10 +702,11 @@
     $("copyForAiBtn").hidden = false;
     $("searchSummary").textContent = `関連する箇所：${scored.length.toLocaleString()} 件（関連度が高い上位 ${shown.length} 件を表示）`;
     $("searchResultsList").innerHTML = shown
-      .map(({ entry: h }) => {
+      .map(({ entry: h }, idx) => {
         const kind = h.doc_type === "qa" ? "Q&A" : "ガイドライン";
+        const delay = Math.min(idx, 10) * 26;
         return `
-          <article class="hit-row">
+          <article class="hit-row" style="--stagger:${delay}ms;">
             <div class="hit-meta">${escapeHtml(h.doc_title)} · ${kind}</div>
             <button type="button" class="hit-heading" data-doc-id="${escapeHtml(h.doc_id)}" data-sec-id="${escapeHtml(h.sec_id)}">
               ${escapeHtml(h.heading)}
@@ -654,8 +717,11 @@
       })
       .join("");
 
-    $("searchResultsList").querySelectorAll(".hit-heading").forEach((btn) => {
-      btn.addEventListener("click", () => openDocument(btn.dataset.docId, btn.dataset.secId));
+    // 行全体をクリックしても開けるようにして操作感を高める
+    $("searchResultsList").querySelectorAll(".hit-row").forEach((row) => {
+      const btn = row.querySelector(".hit-heading");
+      row.style.cursor = "pointer";
+      row.addEventListener("click", () => openDocument(btn.dataset.docId, btn.dataset.secId));
     });
   }
 
@@ -680,10 +746,17 @@
 
     document.querySelectorAll(".example-queries .text-action").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const field = document.querySelector(".search-field");
+        if (field) {
+          field.classList.add("is-pulsing");
+          setTimeout(() => field.classList.remove("is-pulsing"), 240);
+        }
         $("searchInput").value = btn.dataset.query;
         runSearch(btn.dataset.query);
       });
     });
+
+    window.addEventListener("resize", updateNavIndicator);
 
     document.querySelectorAll(".scope-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -774,6 +847,7 @@
       renderDirectory();
       renderDevFiles();
       renderHistory();
+      requestAnimationFrame(updateNavIndicator);
 
       // URL クエリ ?q=... からの直接おすすめ表示に対応
       const urlQuery = new URLSearchParams(window.location.search).get("q");
