@@ -3,161 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>公的ガイドライン履歴アーカイブ（guidelines-jp）</title>
-  <meta name="description" content="国の公的ガイドライン・Q&AをMarkdown化し、横断検索と改定差分をGit・Webで確認できる非公式オープンアーカイブ。" />
-  <link rel="alternate" type="application/rss+xml" title="公的ガイドライン履歴アーカイブ 更新フィード" href="./feed.xml" />
+  <title>個人情報保護の公式ルール検索（非公式）</title>
+  <meta name="description" content="個人情報保護委員会が公開するガイドラインとQ&Aをまとめて検索し、改定の履歴も確認できる非公式の閲覧サイト。" />
+  <link rel="alternate" type="application/rss+xml" title="個人情報保護の公式ルール検索 更新フィード" href="./feed.xml" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="notice-bar" role="note">
-    <div class="container notice-bar-inner">
-      <span class="badge-unofficial">非公式アーカイブ</span>
-      <span>
-        国の公開一次情報（公共データ利用規約 第1.0版 / PDL1.0 準拠）をもとに個人で自動変換・履歴管理しています。法的確認は必ず各<strong>公式ページ</strong>をご参照ください。
-      </span>
-    </div>
-  </div>
-
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <h1 class="site-title">
-          <a href="#top" id="brandLink">公的ガイドライン履歴アーカイブ</a>
-        </h1>
-        <p class="site-subtitle">
-          法令だけでは追いにくい「行政ガイドライン・Q&amp;A」を構造化し、横断検索と改定差分を誰でも確認できるオープンな仕組み（試作版）
-        </p>
-      </div>
-      <div class="header-meta" id="headerMeta">
-        <span class="meta-pill" id="metaDocCount">読み込み中...</span>
-        <span class="meta-pill" id="metaLastChecked">最終確認: -</span>
-        <a class="meta-link" href="./feed.xml" target="_blank" rel="noopener">RSS</a>
-      </div>
+    <div class="shell header-bar">
+      <a href="#top" id="brandLink" class="site-brand">
+        個人情報保護の公式ルール検索
+        <span class="brand-note">非公式</span>
+      </a>
+      <nav class="site-nav" aria-label="メニュー">
+        <button type="button" class="nav-link is-active" data-view="search">さがす</button>
+        <button type="button" class="nav-link" data-view="updates">改定の記録</button>
+        <button type="button" class="nav-link" data-view="about">このサイトについて</button>
+      </nav>
     </div>
   </header>
 
-  <main class="container main-content" id="top">
-    <!-- 検索エリア -->
-    <section class="search-panel" id="searchPanel" aria-label="ガイドライン横断検索">
-      <div class="search-box-wrap">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="全ガイドライン・Q&Aを横断検索（例：要配慮個人情報、漏えい、外国、安全管理措置）"
-          autocomplete="off"
-        />
-        <button type="button" id="searchClearBtn" class="search-clear" hidden aria-label="検索をクリア">×</button>
-      </div>
-      <div class="quick-tags" aria-label="検索キーワード例">
-        <span class="quick-tags-label">よく調べられる語句：</span>
-        <button type="button" class="tag-btn" data-query="要配慮個人情報">要配慮個人情報</button>
-        <button type="button" class="tag-btn" data-query="漏えい">漏えい</button>
-        <button type="button" class="tag-btn" data-query="外国にある第三者">外国にある第三者</button>
-        <button type="button" class="tag-btn" data-query="安全管理措置">安全管理措置</button>
-        <button type="button" class="tag-btn" data-query="仮名加工情報">仮名加工情報</button>
-        <button type="button" class="tag-btn" data-query="第三者提供">第三者提供</button>
-      </div>
-      <div id="searchResults" class="search-results" hidden></div>
-    </section>
+  <main class="shell main-body" id="top">
+    <!-- 1. さがす画面（既定） -->
+    <div id="view-search" class="view-panel">
+      <section class="intro-block">
+        <h1 class="page-title">公式ガイドラインと Q&amp;A を、まとめて調べる。</h1>
+        <p class="page-lead">
+          個人情報保護委員会が公開している 8 つの公式資料を横断して検索できます。実務での最終確認は、各資料の公式ページをご覧ください。
+        </p>
 
-    <!-- メインビュー（タブ切替） -->
-    <div id="homeView">
-      <nav class="tabs" role="tablist" aria-label="表示切替">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="catalog">
-          ガイドライン一覧
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history">
-          改定履歴（Git差分）
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="about">
-          この仕組み・出典について
-        </button>
-      </nav>
+        <div class="search-field" role="search">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="気になる言葉を入力（例：メールアドレス、防犯カメラ、漏えい、海外クラウド）"
+            autocomplete="off"
+          />
+          <button type="button" id="searchClearBtn" class="clear-btn" hidden aria-label="入力を消す">消す</button>
+        </div>
 
-      <!-- タブ1: カタログ -->
-      <section id="tab-catalog" class="tab-panel active">
-        <div class="filter-row">
-          <div class="filter-pills">
-            <button type="button" class="filter-btn active" data-filter="all">すべて</button>
-            <button type="button" class="filter-btn" data-filter="guideline">ガイドライン</button>
-            <button type="button" class="filter-btn" data-filter="qa">Q&amp;A</button>
+        <div class="example-queries" aria-label="よく調べられる言葉">
+          <span class="hint-label">検索例</span>
+          <button type="button" class="text-action" data-query="メールアドレス">メールアドレス</button>
+          <button type="button" class="text-action" data-query="防犯カメラ">防犯カメラ</button>
+          <button type="button" class="text-action" data-query="漏えい">漏えい</button>
+          <button type="button" class="text-action" data-query="名簿">名簿</button>
+          <button type="button" class="text-action" data-query="クラウド">クラウド</button>
+          <button type="button" class="text-action" data-query="要配慮個人情報">要配慮個人情報</button>
+          <button type="button" class="text-action" data-query="安全管理措置">安全管理措置</button>
+        </div>
+      </section>
+
+      <!-- 検索結果エリア（入力時のみ表示） -->
+      <section id="searchResultsSection" class="search-results-section" hidden aria-live="polite">
+        <div class="results-bar">
+          <p id="searchSummary" class="results-summary"></p>
+          <div class="results-scope" role="group" aria-label="絞り込み">
+            <button type="button" class="scope-btn is-active" data-scope="all">すべて</button>
+            <button type="button" class="scope-btn" data-scope="qa">Q&amp;A（一問一答）</button>
+            <button type="button" class="scope-btn" data-scope="guideline">ガイドライン本文</button>
           </div>
-          <p class="filter-note">すべてのカードから公式一次ページへ直接移動できます。</p>
         </div>
-        <div id="catalogGrid" class="catalog-grid">
-          <p class="loading-text">データを読み込んでいます...</p>
-        </div>
+        <div id="searchResultsList" class="results-list"></div>
       </section>
 
-      <!-- タブ2: 改定履歴 -->
-      <section id="tab-history" class="tab-panel" hidden>
-        <div class="section-intro">
-          <h2>改定・更新履歴（Git コミットログ）</h2>
-          <p>
-            公式一次ページを毎日確認し、本文に改定があったときのみ自動で記録します。変更箇所は追加（緑）・削除（赤）の新旧差分で確認できます。
-          </p>
-        </div>
-        <div id="historyList" class="history-list">
-          <p class="loading-text">履歴を読み込んでいます...</p>
-        </div>
-      </section>
-
-      <!-- タブ3: この仕組みについて -->
-      <section id="tab-about" class="tab-panel" hidden>
-        <div class="about-card">
-          <h2>このプロジェクトの目的</h2>
-          <p>
-            日本の法令（法律・政令・省令）は e-Gov 等で構造化データとして公開されていますが、実務や市民生活で実際に参照する<strong>行政ガイドライン・Q&amp;A・手引き</strong>は、改定履歴の比較や横断検索がしにくい状況があります。
-          </p>
-          <p>
-            本プロジェクトでは、公的な一次情報（まずは公共データ利用規約に準拠する個人情報保護委員会の主要ガイドライン・Q&amp;A 8本）を機械判読可能な Markdown 形式へ自動変換し、<strong>①誰でも使える横断検索・閲覧サイト</strong>と、<strong>②改定差分を追跡できる Git 履歴</strong>をオープンに提供することを目指しています。
-          </p>
-
-          <h3>出典・ライセンス・権利表記</h3>
-          <ul>
-            <li>
-              <strong>出典：</strong>個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">法令・ガイドライン等</a>）をもとに加工（Markdown形式への変換・検索インデックス化）して作成しています。
-            </li>
-            <li>
-              <strong>利用規約：</strong><a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約（第1.0版 / PDL1.0）</a>に準拠しています。
-            </li>
-            <li>
-              <strong>非公式・免責：</strong>本サイトは個人による非公式の試作アーカイブであり、個人情報保護委員会その他の公的機関が作成したものではありません。正確な条文・最新情報・法的判断は、必ず各ページに記載された公式一次ページをご参照ください。
-            </li>
-          </ul>
-
-          <h3>今後の展望（自治体データ・他省庁への展開）</h3>
-          <p>
-            本サイトと同じ仕組み（公式一次ページへの明示的な出典リンク＋改定差分の自動可視化）は、他省庁のガイドラインや、オープンデータ化・二次利用の確認が取れた自治体の条例・手引き等にもそのまま拡張できる設計になっています。
-          </p>
+      <!-- 立場別ディレクトリ -->
+      <section id="directorySection" class="directory-section" aria-label="立場・目的別の資料一覧">
+        <div id="directoryContainer">
+          <p class="muted-note">資料を読み込んでいます…</p>
         </div>
       </section>
     </div>
 
-    <!-- ドキュメントリーダービュー -->
-    <section id="readerView" class="reader-view" hidden aria-label="ガイドライン本文">
-      <div class="reader-toolbar">
-        <button type="button" id="backToListBtn" class="btn-secondary">← 一覧に戻る</button>
-        <div class="reader-toolbar-actions">
-          <a id="readerSourceLink" class="btn-primary" href="#" target="_blank" rel="noopener">公式一次ページを開く ↗</a>
-          <a id="readerRawLink" class="btn-secondary" href="#" target="_blank" rel="noopener">Markdown原文</a>
+    <!-- 2. 改定の記録画面 -->
+    <section id="view-updates" class="view-panel" hidden>
+      <div class="narrow-column">
+        <h1 class="page-title">改定の記録</h1>
+        <p class="page-lead">
+          公式ページを毎日確認し、本文に変更があったときだけ記録しています。どこが書き換わったかを新旧の差分で確認できます。
+        </p>
+        <p class="meta-line" id="updatesMetaLine">最終確認：読み込み中…</p>
+        <div id="historyList" class="history-list">
+          <p class="muted-note">記録を読み込んでいます…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. このサイトについて画面 -->
+    <section id="view-about" class="view-panel" hidden>
+      <div class="narrow-column prose-ui">
+        <h1 class="page-title">このサイトについて</h1>
+        <p class="page-lead">
+          国の公式ルールを、専門知識がなくても調べやすく、いつ何が変わったかも追える形にするための非公式の試作サイトです。
+        </p>
+
+        <h2 class="section-heading">なぜ作ったのか</h2>
+        <p>
+          法律の条文そのものとは別に、実務や暮らしの現場で実際に判断のよりどころになるのは「ガイドライン」や「Q&amp;A」です。しかし公式ページは文書ごとに分かれており、横断して調べたり、過去の改定箇所を比べたりするのに手間がかかります。
+        </p>
+        <p>
+          このサイトでは、公的に公開されている一次資料を毎日確認し、検索しやすい形と改定履歴に自動で整えています。
+        </p>
+
+        <h2 class="section-heading">出典と利用ルール</h2>
+        <p>
+          掲載している本文は、個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">法令・ガイドライン等</a>）で公開されている資料をもとに、検索・閲覧用に加工（Markdown 形式への変換・整理）して作成しています。
+        </p>
+        <p>
+          利用条件は同委員会の定める<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約（第1.0版）</a>に準拠しています。本サイトは個人による非公式の運営であり、個人情報保護委員会その他の公的機関が作成したものではありません。正確な最新情報や法的判断は、必ず各資料の公式ページをご確認ください。
+        </p>
+
+        <h2 class="section-heading">開発者・研究者向け（データ利用）</h2>
+        <p>
+          各資料は構造化された Markdown テキストとして管理しており、改定があるたびに自動で履歴を残しています。AI の参照資料や調査用データとして利用できます。
+        </p>
+        <div id="devFilesList" class="dev-files-list"></div>
+        <p class="hint-line">
+          更新通知：<a href="./feed.xml" target="_blank" rel="noopener">RSS フィード</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 本文リーダー画面 -->
+    <section id="view-reader" class="view-panel" hidden aria-label="資料本文">
+      <div class="reader-top">
+        <button type="button" id="backToSearchBtn" class="text-action">← 一覧へ戻る</button>
+        <div class="reader-actions">
+          <button type="button" id="openRawModalBtn" class="text-action">原文テキスト（Markdown）</button>
+          <a id="readerSourceLink" class="solid-action" href="#" target="_blank" rel="noopener">公式ページを開く ↗</a>
         </div>
       </div>
 
-      <div class="reader-header">
-        <div class="reader-badges" id="readerBadges"></div>
-        <h2 id="readerTitle" class="reader-title"></h2>
-        <div id="readerSourceNotice" class="reader-source-notice"></div>
+      <div class="reader-meta-header">
+        <p id="readerKicker" class="reader-kicker"></p>
+        <h1 id="readerTitle" class="reader-title"></h1>
+        <p id="readerSourceNotice" class="reader-source-notice"></p>
       </div>
 
-      <div class="reader-layout">
+      <div class="reader-grid">
         <aside class="reader-toc" aria-label="目次">
-          <div class="toc-header">
-            <h3>目次</h3>
-            <input type="search" id="tocFilterInput" class="toc-filter" placeholder="見出しを絞り込み..." />
+          <div class="toc-sticky">
+            <input type="search" id="tocFilterInput" class="toc-filter" placeholder="目次を絞り込む" />
+            <nav id="readerTocList" class="toc-list"></nav>
           </div>
-          <nav id="readerTocList" class="toc-list"></nav>
         </aside>
         <article id="readerArticle" class="reader-article"></article>
       </div>
@@ -165,15 +154,34 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="shell footer-inner">
       <p>
-        <strong>公的ガイドライン履歴アーカイブ（guidelines-jp）</strong> — 非公式オープンプロジェクト
+        出典：個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">https://www.ppc.go.jp/personalinfo/legal/</a>）を加工して作成（<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約 第1.0版</a>準拠）。
       </p>
       <p class="footer-sub">
-        出典：個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">https://www.ppc.go.jp/personalinfo/legal/</a>）を加工して作成（<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約 第1.0版</a>準拠）。
+        非公式アーカイブ（個人運営） — 正確な内容は必ず公式一次ページでご確認ください。
       </p>
     </div>
   </footer>
+
+  <!-- 原文テキスト（Markdown）閲覧ダイアログ（UTF-8で確実に表示・コピー・保存） -->
+  <div id="rawModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rawModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="rawModalTitle" class="modal-title">原文テキスト（Markdown / UTF-8）</h2>
+          <p id="rawModalSub" class="modal-sub"></p>
+        </div>
+        <button type="button" id="closeRawModalBtn" class="text-action" aria-label="閉じる">閉じる</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="copyRawBtn" class="solid-action">全文をコピー</button>
+        <button type="button" id="downloadRawBtn" class="text-action">ファイルとして保存（.md）</button>
+        <span id="copyFeedback" class="hint-label" aria-live="polite"></span>
+      </div>
+      <pre id="rawModalContent" class="modal-code">読み込み中…</pre>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>

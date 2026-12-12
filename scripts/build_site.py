@@ -221,8 +221,10 @@ def main() -> int:
         doc_summary = {
             "id": src["id"],
             "category": src["category"],
+            "audience_group": src.get("audience_group", "business_core"),
             "title": src["title"],
             "short_title": src["short_title"],
+            "summary": src.get("summary", ""),
             "org": src["org"],
             "url": src["url"],
             "license": src["license"],
@@ -257,6 +259,8 @@ def main() -> int:
             search_entries.append({
                 "doc_id": src["id"],
                 "doc_title": src["short_title"],
+                "doc_type": src.get("doc_type", "guideline"),
+                "audience_group": src.get("audience_group", "business_core"),
                 "org": src["org"],
                 "url": src["url"],
                 "sec_id": sec["id"],
