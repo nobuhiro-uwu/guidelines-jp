@@ -126,8 +126,12 @@ input {
   color: var(--sumi);
   text-decoration: none;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
+}
+.brand-mark {
+  flex-shrink: 0;
+  color: var(--sumi);
 }
 .brand-note {
   font-size: 0.78rem;
@@ -277,44 +281,66 @@ input {
 }
 
 .intro-block {
-  max-width: 46em;
+  max-width: 44em;
+  margin: 0 auto;
+  text-align: center;
+}
+.intro-block .page-lead {
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* 検索入力（静かな1本の欄。フォーカスすると墨線が左からスッと伸びる） */
+/* 検索入力（中央に据えた、ひと目でわかる検索窓。虫眼鏡＋しっかりした墨線） */
 .search-field {
-  margin-top: 28px;
+  margin: 28px auto 0;
+  max-width: 42em;
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--kei);
-  padding-bottom: 2px;
+  gap: 12px;
+  padding: 6px 14px 6px 16px;
+  background: var(--toji);
+  border: 1.5px solid var(--hai);
+  border-radius: 8px;
+  transition:
+    background-color var(--dur-tap) var(--ease),
+    border-color var(--dur-tap) var(--ease),
+    box-shadow var(--dur-tap) var(--ease);
 }
-.search-field::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--sumi);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-surface) var(--ease);
-  pointer-events: none;
+.search-field:hover {
+  border-color: var(--usuzumi);
 }
-.search-field:focus-within::after,
-.search-field.has-value::after {
-  transform: scaleX(1);
+.search-field:focus-within,
+.search-field.has-value {
+  background: var(--kami);
+  border-color: var(--sumi);
+  box-shadow: inset 0 0 0 0.5px var(--sumi);
 }
-.search-field.is-pulsing::after {
-  background: var(--shu);
+.search-field.is-pulsing {
+  border-color: var(--shu);
+  box-shadow: inset 0 0 0 0.5px var(--shu);
+}
+.search-icon {
+  flex-shrink: 0;
+  color: var(--usuzumi);
+  transition:
+    color var(--dur-tap) var(--ease),
+    transform var(--dur-tap) var(--ease);
+}
+.search-field:focus-within .search-icon,
+.search-field.has-value .search-icon {
+  color: var(--sumi);
+  transform: scale(1.06);
+}
+.search-field.is-pulsing .search-icon {
+  color: var(--shu);
 }
 .search-input {
   width: 100%;
   border: none;
   background: transparent;
-  padding: 12px 52px 12px 2px;
-  font-size: 1.05rem;
+  padding: 10px 44px 10px 0;
+  font-size: 1.04rem;
   line-height: 1.6;
   outline: none;
 }
@@ -330,16 +356,17 @@ input {
 }
 .clear-btn {
   position: absolute;
-  right: 0;
+  right: 10px;
   font-size: 0.82rem;
   color: var(--hai);
 }
 
 .example-queries {
-  margin-top: 12px;
+  margin-top: 14px;
   display: flex;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
+  gap: 2px 4px;
   flex-wrap: wrap;
 }
 .hint-label {
@@ -419,10 +446,10 @@ input {
   color: var(--hai);
 }
 
-/* 検索結果 */
+/* 検索結果（検索窓と軸を揃えて中央配置） */
 .search-results-section {
-  margin-top: 32px;
-  max-width: 46em;
+  margin: 34px auto 0;
+  max-width: 44em;
 }
 .results-bar {
   display: flex;
