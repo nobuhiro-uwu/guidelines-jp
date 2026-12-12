@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人情報ルール検索（非公式）</title>
-  <meta name="description" content="個人情報保護委員会が公開するガイドラインとQ&Aをまとめて検索し、改定の履歴も確認できる非公式の閲覧サイト。" />
-  <link rel="alternate" type="application/rss+xml" title="個人情報ルール検索（非公式）更新フィード" href="./feed.xml" />
+  <title>個人情報・AIルール検索（非公式）</title>
+  <meta name="description" content="個人情報保護委員会・総務省・経済産業省が公開する公式ガイドラインとQ&Aをまとめて検索し、改定の履歴も確認できる非公式の閲覧サイト。" />
+  <link rel="alternate" type="application/rss+xml" title="個人情報・AIルール検索（非公式）更新フィード" href="./feed.xml" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -18,7 +18,7 @@
           <line x1="5" y1="9.25" x2="10.5" y2="9.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
           <circle cx="13.2" cy="13.2" r="2.6" fill="var(--shu)" />
         </svg>
-        個人情報ルール検索
+        個人情報・AIルール検索
         <span class="brand-note">非公式</span>
       </a>
       <nav class="site-nav" aria-label="メニュー">
@@ -34,9 +34,9 @@
     <!-- 1. さがす画面（既定） -->
     <div id="view-search" class="view-panel">
       <section class="intro-block">
-        <h1 class="page-title">個人情報ルール検索（非公式）</h1>
+        <h1 class="page-title">個人情報・AIルール検索（非公式）</h1>
         <p class="page-lead">
-          個人情報保護委員会の公式ガイドラインと Q&amp;A（全8資料）をまとめて調べられます。実務での最終確認は、各資料の公式ページをご覧ください。
+          個人情報保護委員会および総務省・経済産業省の公式ガイドラインと Q&amp;A（全10資料）をまとめて調べられます。実務での最終確認は、各資料の公式ページをご覧ください。
         </p>
 
         <div class="search-field" role="search">
@@ -48,7 +48,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="知りたいことをそのまま入力（例：海外のクラウドに顧客データを入れて大丈夫？）"
+            placeholder="知りたいことをそのまま入力（例：AIエージェントを業務導入するときの注意点 / 防犯カメラの映像）"
             autocomplete="off"
           />
           <button type="button" id="searchClearBtn" class="clear-btn" hidden aria-label="入力を消す">消す</button>
@@ -56,6 +56,7 @@
 
         <div class="example-queries" aria-label="相談・検索の例">
           <span class="hint-label">入力の例</span>
+          <button type="button" class="text-action" data-query="AIエージェントや生成AIを業務で使うときの注意点">AIエージェント・生成AIの注意点</button>
           <button type="button" class="text-action" data-query="海外のクラウドに顧客データを入れて大丈夫？">海外クラウドに顧客データ</button>
           <button type="button" class="text-action" data-query="防犯カメラの映像を警察に渡してもいい？">防犯カメラ映像の提供</button>
           <button type="button" class="text-action" data-query="顧客のメールアドレスが漏えいしたときの対応">メール漏えい時の対応</button>
@@ -97,7 +98,7 @@
       <div class="narrow-column">
         <h1 class="page-title">改定の記録</h1>
         <p class="page-lead">
-          個人情報保護委員会が公表してきた公式の新旧対照表・更新資料（75件）と、本サイトで毎日検知する本文の差分記録をまとめています。
+          個人情報保護委員会および総務省・経済産業省が公表してきた公式の新旧対照表・見え消し版・更新資料と、本サイトで毎日検知する本文の差分記録をまとめています。
         </p>
         <p class="meta-line" id="updatesMetaLine">最終確認：読み込み中…</p>
 
@@ -132,10 +133,10 @@
 
         <h2 class="section-heading">出典と利用ルール</h2>
         <p>
-          掲載している本文は、個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">法令・ガイドライン等</a>）で公開されている資料をもとに、検索・閲覧用に加工（Markdown 形式への変換・整理）して作成しています。
+          掲載している本文は、個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">法令・ガイドライン等</a>）および総務省ホームページ（<a href="https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html" target="_blank" rel="noopener">「AI事業者ガイドライン」掲載ページ</a>／総務省・経済産業省）で公開されている資料をもとに、検索・閲覧用に加工（Markdown 形式への変換・整理）して作成しています。
         </p>
         <p>
-          利用条件は同委員会の定める<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約（第1.0版）</a>に準拠しています。本サイトは個人による非公式の運営であり、個人情報保護委員会その他の公的機関が作成したものではありません。正確な最新情報や法的判断は、必ず各資料の公式ページをご確認ください。
+          利用条件はいずれも<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約（第1.0版）</a>（<a href="https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html" target="_blank" rel="noopener">総務省利用規約</a>）に準拠しています。本サイトは個人による非公式の運営であり、国の機関その他の公的機関が作成したものではありません。正確な最新情報や法的判断は、必ず各資料の公式ページをご確認ください。
         </p>
 
         <h2 class="section-heading">開発者・AI エージェント向け（データ利用）</h2>
@@ -188,7 +189,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>
-        出典：個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">https://www.ppc.go.jp/personalinfo/legal/</a>）を加工して作成（<a href="https://www.ppc.go.jp/notice/kiyaku" target="_blank" rel="noopener">公共データ利用規約 第1.0版</a>準拠）。
+        出典：個人情報保護委員会ウェブサイト（<a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">法令・ガイドライン等</a>）・総務省ホームページ（<a href="https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html" target="_blank" rel="noopener">AI事業者ガイドライン</a>）を加工して作成（公共データ利用規約 第1.0版準拠）。
       </p>
       <p class="footer-sub">
         非公式アーカイブ（個人運営） — 正確な内容は必ず公式一次ページでご確認ください。

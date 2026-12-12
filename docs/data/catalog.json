@@ -1,8 +1,8 @@
 {
   "project": "guidelines-jp",
   "description": "個人情報保護委員会の公式ガイドライン・Q&Aを横断検索し、改定の履歴も確認できる非公式の閲覧サイト",
-  "built_at": "2026-12-12T17:02:15+09:00",
-  "last_checked_at": "2026-12-12T15:52:56+09:00",
+  "built_at": "2026-12-12T17:13:05+09:00",
+  "last_checked_at": "2026-12-12T17:11:15+09:00",
   "documents": [
     {
       "id": "ppc-guidelines-tsusoku",
@@ -235,6 +235,55 @@
       "sections_count": 195,
       "last_checked_at": "2026-12-12T15:52:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
+    },
+    {
+      "id": "soumu-ai-guideline-main",
+      "category": "ai",
+      "audience_group": "ai_business",
+      "title": "AI事業者ガイドライン（第1.2版）本編",
+      "short_title": "AI事業者ガイドライン（第1.2版）本編",
+      "summary": "AI開発者・提供者・利用者が守るべき基本理念、AIエージェント・生成AIのリスク対策、ガバナンス構築をまとめた国の統合指針。",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064279.pdf",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+      "doc_type": "guideline",
+      "output_path": "guidelines/ai/ai_guideline_v12_main.md",
+      "revision_note": "令和8年3月31日（第1.2版）",
+      "latest_revision_pdf": {
+        "doc_id": "soumu-ai-guideline-main",
+        "doc_label": "AI事業者ガイドライン",
+        "date": "2026-03-31",
+        "date_display": "令和8年3月31日",
+        "title": "「AI事業者ガイドライン（第1.2版）」本編 ※第1.1版からの見え消し版",
+        "pdf_size": "",
+        "url": "https://www.soumu.go.jp/main_content/001064287.pdf",
+        "source_org": "総務省・経済産業省"
+      },
+      "chars": 51885,
+      "sections_count": 25,
+      "last_checked_at": "2026-12-12T17:11:15+09:00",
+      "last_changed_at": "2026-12-12T17:11:15+09:00"
+    },
+    {
+      "id": "soumu-ai-guideline-checklist",
+      "category": "ai",
+      "audience_group": "ai_business",
+      "title": "AI事業者ガイドライン（第1.2版）チェックリスト（別添7）",
+      "short_title": "AI事業者ガイドライン チェックリスト（別添7）",
+      "summary": "全主体向けの共通指針と広島AIプロセス国際指針の取組事項を点検できる実務チェックリスト。",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064289.pdf",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+      "doc_type": "guideline",
+      "output_path": "guidelines/ai/ai_guideline_v12_checklist.md",
+      "revision_note": "令和8年3月31日（第1.2版）",
+      "latest_revision_pdf": null,
+      "chars": 2464,
+      "sections_count": 2,
+      "last_checked_at": "2026-12-12T17:11:15+09:00",
+      "last_changed_at": "2026-12-12T17:11:15+09:00"
     }
   ]
 }

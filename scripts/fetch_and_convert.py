@@ -11,8 +11,12 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -26,6 +30,7 @@ STATE_PATH = ROOT / "data" / "state.json"
 REVISIONS_PATH = ROOT / "data" / "official_revisions.json"
 STATUTES_DIR = ROOT / "data" / "statutes"
 PPC_LEGAL_INDEX_URL = "https://www.ppc.go.jp/personalinfo/legal/"
+SOUMU_AI_INDEX_URL = "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html"
 STATUTE_SOURCES = [
     {
         "key": "act",
@@ -541,25 +546,186 @@ def html_to_markdown(raw_html: str, source: dict) -> tuple[str, str]:
     return full_md, revision_note
 
 
-def fetch_url(url: str) -> tuple[str, dict[str, str]]:
+def fetch_bytes(url: str) -> tuple[bytes, dict[str, str]]:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+            "Accept": "*/*",
             "Accept-Language": "ja,en;q=0.5",
         },
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=60) as resp:
         raw_bytes = resp.read()
-        charset = resp.headers.get_content_charset() or "utf-8"
-        text = raw_bytes.decode(charset, errors="replace")
         meta = {
             "etag": resp.headers.get("ETag", ""),
             "last_modified": resp.headers.get("Last-Modified", ""),
             "content_length": str(len(raw_bytes)),
+            "charset": resp.headers.get_content_charset() or "",
         }
-        return text, meta
+        return raw_bytes, meta
+
+
+def extract_pdf_pages(pdf_path: Path) -> list[str]:
+    """PDF からページごとのテキストを抽出（pdftotext -> pypdf -> macOS PDFKit の順で自動選択）。"""
+    if shutil.which("pdftotext"):
+        out = subprocess.check_output(
+            ["pdftotext", "-enc", "UTF-8", str(pdf_path), "-"],
+            text=True,
+        )
+        return [p for p in out.split("\x0c") if p.strip()]
+
+    try:
+        import pypdf  # type: ignore
+        reader = pypdf.PdfReader(str(pdf_path))
+        return [(p.extract_text() or "") for p in reader.pages]
+    except ImportError:
+        pass
+
+    if shutil.which("swift"):
+        swift_code = (
+            "import Foundation\n"
+            "import PDFKit\n"
+            "let path = CommandLine.arguments[1]\n"
+            "let doc = PDFDocument(url: URL(fileURLWithPath: path))!\n"
+            "var pages: [String] = []\n"
+            "for i in 0..<doc.pageCount { pages.append(doc.page(at: i)?.string ?? \"\") }\n"
+            "let data = try JSONSerialization.data(withJSONObject: pages)\n"
+            "print(String(data: data, encoding: .utf8)!)\n"
+        )
+        env = dict(os.environ)
+        env["TMPDIR"] = "/tmp"
+        out = subprocess.check_output(
+            ["swift", "-module-cache-path", "/tmp/swiftcache", "-e", swift_code, str(pdf_path)],
+            text=True,
+            env=env,
+        )
+        return json.loads(out)
+
+    raise RuntimeError("No PDF text extractor found (install poppler-utils/pdftotext or pypdf).")
+
+
+def pdf_to_markdown(pdf_bytes: bytes, source: dict) -> tuple[str, str]:
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+        tf.write(pdf_bytes)
+        tmp_path = Path(tf.name)
+    try:
+        pages = extract_pdf_pages(tmp_path)
+    finally:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+
+    revision_note = source.get("revision_fallback", "")
+    md_lines: list[str] = []
+
+    def is_toc_page(text: str) -> bool:
+        dot_lines = sum(1 for ln in text.splitlines() if re.search(r"[.．・…]{5,}\s*\d+", ln))
+        return dot_lines >= 3
+
+    def heading_level_for(line: str) -> int | None:
+        if len(line) > 80:
+            return None
+        if line in ("はじめに", "おわりに", "目次") or re.match(r"^第\s*[１-９1-9]\s*部\b", line):
+            return 2
+        if re.match(r"^別添\s*[0-9０-９]+", line):
+            return 2
+        if re.match(r"^[A-FＡ-Ｆ]\.\s*\S+", line):
+            return 3
+        if re.match(r"^[1-9１-９]+[\)）]\s*\S+", line):
+            return 4
+        if re.match(r"^（[1-9１-９]+）\s*\S+", line):
+            return 4
+        return None
+
+    for p_idx, page_text in enumerate(pages):
+        # 表紙・目次ページは本文からスキップ（ただし2ページしかないチェックリストは全ページ採用）
+        if len(pages) > 5 and (p_idx == 0 or is_toc_page(page_text)):
+            continue
+        raw_lines = [l.replace("\u00a0", " ").strip() for l in page_text.splitlines()]
+        buf = ""
+
+        def flush_buf():
+            nonlocal buf
+            if buf.strip():
+                md_lines.append(buf.strip())
+                md_lines.append("")
+                buf = ""
+
+        for ln in raw_lines:
+            if not ln or re.fullmatch(r"\d{1,3}", ln):
+                continue
+            if ln == "目次":
+                continue
+
+            # 箇条書きの特殊記号（PDFKit由来のプライベート領域記号を含む）を標準化
+            ln_clean = re.sub(r"^[\uf070\uf09f\uf0a7\uf0b7\u2022\u25a0\u25a1\u25cf\u25cb●○■□・]\s*", "- ", ln)
+
+            hlv = heading_level_for(ln_clean)
+            if hlv is not None:
+                flush_buf()
+                md_lines.append(f"{'#' * hlv} {ln_clean}")
+                md_lines.append("")
+                continue
+
+            if ln_clean.startswith("- "):
+                flush_buf()
+                buf = ln_clean
+                continue
+
+            # 段落の自然な連結（句点や疑問符で終わっていれば区切りやすい）
+            if not buf:
+                buf = ln_clean
+            elif buf.endswith(("。", "？", "?", "！", "!", "）", ")")) and len(ln_clean) < 42 and re.match(r"^(?:※|\d+\s|（)", ln_clean):
+                flush_buf()
+                buf = ln_clean
+            else:
+                # 欧文単語の境界だけスペースを入れ、日本語同士は直結
+                if re.search(r"[A-Za-z0-9]$", buf) and re.match(r"^[A-Za-z0-9]", ln_clean):
+                    buf += " " + ln_clean
+                else:
+                    buf += ln_clean
+        flush_buf()
+
+    body_md = re.sub(r"\n{3,}", "\n\n", "\n".join(md_lines)).strip() + "\n"
+
+    frontmatter_lines = [
+        "---",
+        f'id: "{source["id"]}"',
+        f'title: "{source["title"]}"',
+        f'org: "{source["org"]}"',
+        f'source_url: "{source["url"]}"',
+        f'license: "{source["license"]}"',
+        f'license_url: "{source["license_url"]}"',
+        f'revision_note: "{revision_note}"',
+        "unofficial: true",
+        "---",
+        "",
+        f'# {source["title"]}',
+        "",
+        f'> **出典・利用上の注意（非公式アーカイブ）**  ',
+        f'> 出典：{source["org"]}公開資料（{source["url"]}）を加工（PDFテキスト抽出・Markdown整形）して作成。  ',
+        f'> 利用規約：[{source["license"]}]({source["license_url"]}) に準拠。  ',
+        f'> 本ファイルは個人による非公式の変換アーカイブであり、{source["org"]}が作成したものではありません。正確な最新情報・図表・法的確認は必ず公式 PDF をご参照ください。',
+        "",
+    ]
+    if revision_note:
+        frontmatter_lines.append(f"**公式表記の改定情報：** {revision_note}")
+        frontmatter_lines.append("")
+    frontmatter_lines.append("---")
+    frontmatter_lines.append("")
+
+    full_md = "\n".join(frontmatter_lines) + "\n" + body_md
+    full_md = re.sub(r"\n{3,}", "\n\n", full_md)
+    return full_md, revision_note
+
+
+def fetch_url(url: str) -> tuple[str, dict[str, str]]:
+    raw_bytes, meta = fetch_bytes(url)
+    charset = meta.get("charset") or "utf-8"
+    text = raw_bytes.decode(charset, errors="replace")
+    return text, meta
 
 
 def load_state() -> dict:
@@ -675,6 +841,46 @@ def fetch_official_revisions() -> list[dict]:
             "source_org": "個人情報保護委員会",
         })
 
+    # 総務省「AI事業者ガイドライン」掲載ページからも見え消し版・更新内容PDFを収集
+    try:
+        soumu_bytes, _ = fetch_bytes(SOUMU_AI_INDEX_URL)
+        soumu_html = soumu_bytes.decode("cp932", errors="replace")
+        ver_dates = {
+            "1.2": ("2026-03-31", "令和8年3月31日"),
+            "1.1": ("2025-03-28", "令和7年3月28日"),
+            "1.01": ("2024-11-22", "令和6年11月22日"),
+            "令和7年度": ("2026-03-31", "令和8年3月31日"),
+            "令和6年度": ("2025-03-28", "令和7年3月28日"),
+        }
+        for m in re.finditer(r'<a[^>]+href="(/main_content/[^"]+\.pdf)"[^>]*>(.*?)</a>', soumu_html, re.S):
+            href = m.group(1)
+            label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(m.group(2)))).strip()
+            if not any(k in label for k in ("見え消し", "更新内容")):
+                continue
+            if "Version" in label or "English" in label:
+                continue
+            full_url = urllib.parse.urljoin(SOUMU_AI_INDEX_URL, href)
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+            sort_date, date_disp = "2024-04-19", "令和6年4月19日"
+            for vk, vd in ver_dates.items():
+                if vk in label:
+                    sort_date, date_disp = vd
+                    break
+            items.append({
+                "doc_id": "soumu-ai-guideline-main",
+                "doc_label": "AI事業者ガイドライン",
+                "date": sort_date,
+                "date_display": date_disp,
+                "title": label,
+                "pdf_size": "",
+                "url": full_url,
+                "source_org": "総務省・経済産業省",
+            })
+    except Exception as e:
+        print(f"WARN soumu revisions: {e}", file=sys.stderr)
+
     items.sort(key=lambda x: (x["date"], x["doc_id"]), reverse=True)
     REVISIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
     REVISIONS_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -715,8 +921,12 @@ def main() -> int:
             time.sleep(args.sleep)
         print(f"[{i+1}/{len(sources)}] Fetching {src['id']} ({src['url']}) ...", flush=True)
         try:
-            raw_html, http_meta = fetch_url(src["url"])
-            md, revision_note = html_to_markdown(raw_html, src)
+            if src.get("format") == "pdf":
+                raw_bytes, http_meta = fetch_bytes(src["url"])
+                md, revision_note = pdf_to_markdown(raw_bytes, src)
+            else:
+                raw_html, http_meta = fetch_url(src["url"])
+                md, revision_note = html_to_markdown(raw_html, src)
         except Exception as e:
             msg = f"ERROR {src['id']}: {e}"
             print(msg, file=sys.stderr)

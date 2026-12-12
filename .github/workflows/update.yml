@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install PDF text extraction tool (pdftotext)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Fetch and convert official guidelines
         run: python3 scripts/fetch_and_convert.py --sleep 1.0
 

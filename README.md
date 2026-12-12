@@ -1,4 +1,4 @@
-# 個人情報ルール検索（非公式 / guidelines-jp）
+# 個人情報・AIルール検索（非公式 / guidelines-jp）
 
 > **非公式アーカイブ・免責事項**  
 > 本リポジトリおよび公開サイトは、個人による非公式のオープンプロジェクトです。国の機関・地方公共団体が作成した公式サービスではありません。  
@@ -6,7 +6,7 @@
 
 ## これは何か
 
-日本の公的ガイドライン・Q&A（まずは**個人情報保護委員会**の主要ガイドライン・Q&A 8本）を公式一次情報から取得して **Markdown 化**し、改定のたびに **Git のコミット履歴と Web 画面で変更差分を確認できる**ようにする仕組みです。
+日本の公的ガイドライン・Q&A（**個人情報保護委員会**の主要ガイドライン・Q&A 8本および**総務省・経済産業省「AI事業者ガイドライン（第1.2版）」**本編・チェックリスト2本、計10資料）を公式一次情報から取得して **Markdown 化**し、横断検索・条文参照・改定履歴を **Git と Web** で確認できるようにする仕組みです。
 
 * **一般の方・事業者・法務担当者向け**：ブラウザから横断全文検索・見出し閲覧・改定履歴の確認ができ、常に公式一次ページへ直接移動できます。
 * **エンジニア・AI 開発者・研究者向け**：1ガイドライン＝1 Markdown で構造化されているため、`git diff` で改定箇所を追いやすく、ローカル検索や AI の根拠データとしても利用できます。
@@ -25,6 +25,8 @@
 | `guidelines/ppc/appi_qa.md` | 「ガイドライン」に関するQ&A（事業者向け） | [公式ページ](https://www.ppc.go.jp/personalinfo/faq/APPI_QA/) |
 | `guidelines/ppc/guidelines_administrative.md` | 行政機関等編 | [公式ページ](https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/) |
 | `guidelines/ppc/koutekibumon_qa.md` | 事務対応ガイド（行政機関等向け）Q&A | [公式ページ](https://www.ppc.go.jp/personalinfo/legal/koutekibumon_qa/) |
+| `guidelines/ai/ai_guideline_v12_main.md` | AI事業者ガイドライン（第1.2版）本編（総務省・経済産業省） | [公式PDF](https://www.soumu.go.jp/main_content/001064279.pdf) |
+| `guidelines/ai/ai_guideline_v12_checklist.md` | AI事業者ガイドライン（第1.2版）チェックリスト（別添7） | [公式PDF](https://www.soumu.go.jp/main_content/001064289.pdf) |
 
 ## ローカルでの動かし方（Python 3 標準ライブラリのみ・外部パッケージ不要）
 

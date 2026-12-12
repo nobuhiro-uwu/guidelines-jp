@@ -121,6 +121,40 @@
       "license_url": "https://www.ppc.go.jp/notice/kiyaku",
       "output_path": "guidelines/ppc/koutekibumon_qa.md",
       "doc_type": "qa"
+    },
+    {
+      "id": "soumu-ai-guideline-main",
+      "category": "ai",
+      "audience_group": "ai_business",
+      "format": "pdf",
+      "title": "AI事業者ガイドライン（第1.2版）本編",
+      "short_title": "AI事業者ガイドライン（第1.2版）本編",
+      "summary": "AI開発者・提供者・利用者が守るべき基本理念、AIエージェント・生成AIのリスク対策、ガバナンス構築をまとめた国の統合指針。",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064279.pdf",
+      "index_url": "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+      "output_path": "guidelines/ai/ai_guideline_v12_main.md",
+      "doc_type": "guideline",
+      "revision_fallback": "令和8年3月31日（第1.2版）"
+    },
+    {
+      "id": "soumu-ai-guideline-checklist",
+      "category": "ai",
+      "audience_group": "ai_business",
+      "format": "pdf",
+      "title": "AI事業者ガイドライン（第1.2版）チェックリスト（別添7）",
+      "short_title": "AI事業者ガイドライン チェックリスト（別添7）",
+      "summary": "全主体向けの共通指針と広島AIプロセス国際指針の取組事項を点検できる実務チェックリスト。",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064289.pdf",
+      "index_url": "https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html",
+      "license": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "license_url": "https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html",
+      "output_path": "guidelines/ai/ai_guideline_v12_checklist.md",
+      "doc_type": "guideline",
+      "revision_fallback": "令和8年3月31日（第1.2版）"
     }
   ]
 }

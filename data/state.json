@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:52:56+09:00",
+  "updated_at": "2026-12-12T17:11:15+09:00",
   "documents": {
     "ppc-guidelines-tsusoku": {
       "title": "個人情報の保護に関する法律についてのガイドライン（通則編）",
@@ -120,6 +120,36 @@
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
+    },
+    "soumu-ai-guideline-main": {
+      "title": "AI事業者ガイドライン（第1.2版）本編",
+      "short_title": "AI事業者ガイドライン（第1.2版）本編",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064279.pdf",
+      "output_path": "guidelines/ai/ai_guideline_v12_main.md",
+      "revision_note": "令和8年3月31日（第1.2版）",
+      "sha256": "f6e868d54083a2c1f7029612f3f1e1ddb49a9f02d3db30f968eaff4912b8b10d",
+      "chars": 51885,
+      "lines": 267,
+      "last_checked_at": "2026-12-12T17:11:15+09:00",
+      "last_changed_at": "2026-12-12T17:11:15+09:00",
+      "etag": "\"1e4fa3-64e4bc10fe708\"",
+      "last_modified": "Tue, 31 Mar 2026 06:05:28 GMT"
+    },
+    "soumu-ai-guideline-checklist": {
+      "title": "AI事業者ガイドライン（第1.2版）チェックリスト（別添7）",
+      "short_title": "AI事業者ガイドライン チェックリスト（別添7）",
+      "org": "総務省・経済産業省",
+      "url": "https://www.soumu.go.jp/main_content/001064289.pdf",
+      "output_path": "guidelines/ai/ai_guideline_v12_checklist.md",
+      "revision_note": "令和8年3月31日（第1.2版）",
+      "sha256": "0d61a045248ac989c1fa15ddc046f9f97b752cf2654ab959f82df9323ffa9e2d",
+      "chars": 2464,
+      "lines": 71,
+      "last_checked_at": "2026-12-12T17:11:15+09:00",
+      "last_changed_at": "2026-12-12T17:11:15+09:00",
+      "etag": "\"cb062-64e4bc108f998\"",
+      "last_modified": "Tue, 31 Mar 2026 06:05:28 GMT"
     }
   }
 }

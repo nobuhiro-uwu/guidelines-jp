@@ -346,8 +346,8 @@ def build_rss(catalog: dict, history: list[dict]) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0">\n'
         "  <channel>\n"
-        "    <title>個人情報ルール検索（非公式）</title>\n"
-        "    <description>国の公的ガイドライン・Q&amp;AをMarkdown化し改定差分を追跡する非公式アーカイブ</description>\n"
+        "    <title>個人情報・AIルール検索（非公式）</title>\n"
+        "    <description>国の個人情報保護・AI事業者ガイドラインとQ&amp;AをMarkdown化し改定差分を追跡する非公式アーカイブ</description>\n"
         "    <language>ja</language>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
         + "\n".join(items_xml)
@@ -537,12 +537,20 @@ def main() -> int:
             "reason": "メールアドレス単体や Cookie 等が個人情報・個人関連情報に当たるかの具体例が載っています。",
         },
         {
+            "id": "ai-governance",
+            "label": "AI事業者ガイドライン・AIエージェント・生成AIの運用",
+            "triggers": ["aiエージェント", "生成ai", "ai事業者", "aiガバナンス", "広島ai", "フィジカルai", "ハルシネーション", "バイアス", "ai開発", "ai提供", "ai利用", "チェックリスト", "ai"],
+            "expand": ["AI", "AIエージェント", "ガバナンス", "安全性", "公平性", "透明性", "人間中心", "プライバシー保護"],
+            "recommended_docs": ["soumu-ai-guideline-main", "soumu-ai-guideline-checklist"],
+            "reason": "AI開発者・提供者・利用者の責務、AIエージェントや生成AIのリスク対策、実務チェックリストがまとまっています。",
+        },
+        {
             "id": "anonymization-ai",
-            "label": "データ分析・AI学習・仮名加工・匿名加工",
-            "triggers": ["ai", "生成ai", "機械学習", "学習", "分析", "統計", "加工", "匿名", "仮名", "ビッグデータ", "マスキング", "データ活用"],
+            "label": "データ分析・学習データ・仮名加工・匿名加工",
+            "triggers": ["機械学習", "学習", "分析", "統計", "加工", "匿名", "仮名", "ビッグデータ", "マスキング", "データ活用"],
             "expand": ["仮名加工情報", "匿名加工情報", "加工", "統計", "利用目的"],
-            "recommended_docs": ["ppc-guidelines-anonymous", "ppc-appi-qa"],
-            "reason": "個人を特定できない形への加工基準と社内分析・外部提供のルールがまとまっています。",
+            "recommended_docs": ["ppc-guidelines-anonymous", "ppc-appi-qa", "soumu-ai-guideline-main"],
+            "reason": "個人を特定できない形への加工基準と、データ分析・AI学習時のルールがまとまっています。",
         },
         {
             "id": "security",
@@ -605,6 +613,13 @@ def main() -> int:
             "heading_prefix": "Ｑ３－３－２",
             "note": "自治体や行政機関が保有個人情報を利用・提供する際の基本的な留意事項です。",
         },
+        {
+            "id": "scene-ai-agent-business",
+            "match_all": [["ai", "生成ai", "aiエージェント"], ["業務", "導入", "注意", "チェック", "リスク", "ガイドライン", "ガバナンス", "使"]],
+            "doc_id": "soumu-ai-guideline-checklist",
+            "heading_prefix": "別添7 A",
+            "note": "AIを開発・提供・利用する全主体が最初に点検すべき共通指針のチェックリストです。",
+        },
     ]
 
     featured_scenes: list[dict] = []
@@ -637,10 +652,10 @@ def main() -> int:
 
     # AI エージェント向け llms.txt を生成
     llms_lines = [
-        "# 個人情報ルール検索（非公式 / guidelines-jp）",
+        "# 個人情報・AIルール検索（非公式 / guidelines-jp）",
         "",
-        "> 個人情報保護委員会が公開する公式ガイドライン・Q&A（公共データ利用規約 第1.0版 / PDL1.0 準拠）を Markdown 化し、改定履歴を管理する非公式アーカイブです。",
-        "> 回答や調査に利用する場合は、必ず出典（個人情報保護委員会ウェブサイト・各公式URL）を明記してください。",
+        "> 個人情報保護委員会および総務省・経済産業省が公開する公式ガイドライン・Q&A（公共データ利用規約 第1.0版 / PDL1.0 準拠）を Markdown 化し、改定履歴を管理する非公式アーカイブです。",
+        "> 回答や調査に利用する場合は、必ず出典（各省庁ウェブサイト・公式URL）を明記してください。",
         "",
         "## 目的別おすすめ資料（AI エージェント向けルーティング）",
         "",

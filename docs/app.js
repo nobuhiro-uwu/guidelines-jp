@@ -3,20 +3,27 @@
     {
       key: "business_core",
       num: "01",
-      short: "事業をする人向け（基本）",
-      title: "事業をする人・企業向け（まず見る2冊）",
+      short: "事業をする人向け（個人情報・基本）",
+      title: "事業をする人・企業向け（個人情報・まず見る2冊）",
       desc: "個人情報の扱い方の基本と、現場でよく迷う質問への回答です。",
     },
     {
-      key: "business_specific",
+      key: "ai_business",
       num: "02",
-      short: "特定の場面（事業者向け）",
-      title: "特定の場面で使うルール（事業者向け）",
+      short: "AI を開発・提供・利用する人向け",
+      title: "AI を開発・提供・利用する人向け（総務省・経産省）",
+      desc: "生成AI・AIエージェントのリスク対策、ガバナンス構築、実務チェックリストです。",
+    },
+    {
+      key: "business_specific",
+      num: "03",
+      short: "特定の場面（個人情報）",
+      title: "特定の場面で使うルール（個人情報・事業者向け）",
       desc: "海外サービスの利用、他社とのデータ受け渡し、データ加工などの個別ルールです。",
     },
     {
       key: "public_sector",
-      num: "03",
+      num: "04",
       short: "自治体・官公庁・学校向け",
       title: "自治体・官公庁・公立学校向け",
       desc: "行政機関や独立行政法人等が個人情報を扱う際の基準と Q&A です。",
@@ -356,6 +363,7 @@
 
     const filterChoices = [
       { key: "all", label: `すべて（${revs.length}）` },
+      { key: "soumu-ai-guideline-main", label: "AI事業者ガイドライン" },
       { key: "ppc-guidelines-tsusoku", label: "通則編" },
       { key: "ppc-guidelines-offshore", label: "外国提供編" },
       { key: "ppc-guidelines-thirdparty", label: "確認・記録編" },
@@ -471,13 +479,17 @@
     renderToc(doc.sections, "");
     $("tocFilterInput").value = "";
 
+    const enableStatute = doc.category === "ppc";
+    const tipEl = $("readerTip");
+    if (tipEl) tipEl.hidden = !enableStatute;
+
     $("readerArticle").innerHTML = doc.sections
       .map((sec) => {
         const tag = `h${Math.min(6, Math.max(2, sec.level))}`;
         return `
           <section class="doc-section" id="${escapeHtml(sec.id)}">
-            <${tag}>${renderInlineMd(sec.heading, true)}</${tag}>
-            ${renderSimpleMarkdown(sec.content, true)}
+            <${tag}>${renderInlineMd(sec.heading, enableStatute)}</${tag}>
+            ${renderSimpleMarkdown(sec.content, enableStatute)}
           </section>
         `;
       })

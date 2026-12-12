@@ -150,6 +150,36 @@
     "source_org": "個人情報保護委員会"
   },
   {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2026-03-31",
+    "date_display": "令和8年3月31日",
+    "title": "「AI事業者ガイドライン（第1.2版）」本編 ※第1.1版からの見え消し版",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001064287.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2026-03-31",
+    "date_display": "令和8年3月31日",
+    "title": "「AI事業者ガイドライン（第1.2版）」別添 ※第1.1版からの見え消し版",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001064288.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2026-03-31",
+    "date_display": "令和8年3月31日",
+    "title": "AI事業者ガイドラインの令和7年度更新内容",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001064301.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
     "doc_id": "ppc-koutekibumon-qa",
     "doc_label": "行政機関等向け Q&A",
     "date": "2025-12-12",
@@ -290,6 +320,36 @@
     "source_org": "個人情報保護委員会"
   },
   {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2025-03-28",
+    "date_display": "令和7年3月28日",
+    "title": "「AI事業者ガイドライン（第1.1版）」本編（第1.01版からの見え消し版）",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001002577.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2025-03-28",
+    "date_display": "令和7年3月28日",
+    "title": "「AI事業者ガイドライン（第1.1版）」別添（第1.01版からの見え消し版）",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001000987.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2025-03-28",
+    "date_display": "令和7年3月28日",
+    "title": "AI事業者ガイドラインの令和6年度更新内容",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/001064302.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
     "doc_id": "ppc-guidelines-tsusoku",
     "doc_label": "ガイドライン（通則編）",
     "date": "2025-03-24",
@@ -338,6 +398,26 @@
     "pdf_size": "375KB",
     "url": "https://www.ppc.go.jp/files/pdf/241127_koutekibumon_guidelines_shinkyu.pdf",
     "source_org": "個人情報保護委員会"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2024-11-22",
+    "date_display": "令和6年11月22日",
+    "title": "「AI事業者ガイドライン（第1.01版）」本編（第1.0版からの見え消し版）",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/000978343.pdf",
+    "source_org": "総務省・経済産業省"
+  },
+  {
+    "doc_id": "soumu-ai-guideline-main",
+    "doc_label": "AI事業者ガイドライン",
+    "date": "2024-11-22",
+    "date_display": "令和6年11月22日",
+    "title": "「AI事業者ガイドライン（第1.01版）」別添（第1.0版からの見え消し版）",
+    "pdf_size": "",
+    "url": "https://www.soumu.go.jp/main_content/000978345.pdf",
+    "source_org": "総務省・経済産業省"
   },
   {
     "doc_id": "ppc-guidelines-tsusoku",
