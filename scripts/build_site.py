@@ -321,6 +321,14 @@ def main() -> int:
             "reason": "国外サーバーや海外企業へデータを渡す際の同意・情報提供・例外ルールが載っています。",
         },
         {
+            "id": "police-inquiry",
+            "label": "警察・捜査機関などへの情報提供・照会",
+            "triggers": ["警察", "捜査", "照会", "検察", "裁判所", "弁護士会"],
+            "expand": ["警察", "照会", "捜査", "法令に基づく場合", "第三者提供", "同意"],
+            "recommended_docs": ["ppc-appi-qa", "ppc-guidelines-tsusoku"],
+            "reason": "警察からの捜査関係事項照会に対し、本人同意なく回答・提供できる条件が載っています。",
+        },
+        {
             "id": "camera",
             "label": "防犯カメラ・顔認証・映像データ",
             "triggers": ["カメラ", "防犯カメラ", "監視カメラ", "録画", "映像", "動画", "顔認証", "顔識別", "写真", "撮影"],
@@ -377,8 +385,77 @@ def main() -> int:
             "reason": "自治体・国・独立行政法人・公立学校向けの基準と窓口実務Q&Aがまとまっています。",
         },
     ]
+    # トップの検索例・主要シーンに対して「まず読むQ&A」を Q番号プレフィックスから自動解決して埋め込む
+    scene_specs = [
+        {
+            "id": "scene-overseas-cloud",
+            "match_all": [["海外", "外国", "国外"], ["クラウド", "サーバ", "サーバー", "aws", "google", "saas"]],
+            "doc_id": "ppc-appi-qa",
+            "heading_prefix": "Ｑ12－４",
+            "note": "外国事業者のクラウドを利用するとき、外国にある第三者への提供に当たるかの基本判断です。",
+        },
+        {
+            "id": "scene-camera-police",
+            "match_all": [["警察", "捜査"], ["渡", "提供", "照会", "回答", "カメラ", "映像"]],
+            "doc_id": "ppc-appi-qa",
+            "heading_prefix": "Ｑ７－17",
+            "note": "警察からの照会に対し、本人の同意なく回答・提供できる条件と確認事項です。",
+        },
+        {
+            "id": "scene-email-leak",
+            "match_all": [["メール", "メアド", "メールアドレス", "電話番号", "住所"], ["漏えい", "漏洩", "漏れ", "流出", "誤送信"]],
+            "doc_id": "ppc-appi-qa",
+            "heading_prefix": "Ｑ６－11",
+            "note": "メールアドレス等が漏えいしたときに、個人情報保護委員会への報告対象に当たるかの基準です。",
+        },
+        {
+            "id": "scene-health-check",
+            "match_all": [["健康診断", "健診", "病歴", "診断書"]],
+            "doc_id": "ppc-appi-qa",
+            "heading_prefix": "Ｑ１－28",
+            "note": "健康診断の結果が「要配慮個人情報」に該当すること（取得時の同意・厳重な管理の前提）を確認できます。",
+        },
+        {
+            "id": "scene-business-card",
+            "match_all": [["名刺"]],
+            "doc_id": "ppc-appi-qa",
+            "heading_prefix": "Ｑ４－16",
+            "note": "名刺交換で得た連絡先を自社の営業・広告案内等に使えるか（利用目的の考え方）の具体例です。",
+        },
+        {
+            "id": "scene-city-hall",
+            "match_all": [["市役所", "自治体", "役所", "行政機関", "地方公共団体", "窓口"]],
+            "doc_id": "ppc-koutekibumon-qa",
+            "heading_prefix": "Ｑ３－３－２",
+            "note": "自治体や行政機関が保有個人情報を利用・提供する際の基本的な留意事項です。",
+        },
+    ]
+
+    featured_scenes: list[dict] = []
+    for sp in scene_specs:
+        matched_entry = next(
+            (e for e in search_entries if e["doc_id"] == sp["doc_id"] and e["heading"].startswith(sp["heading_prefix"])),
+            None,
+        )
+        if matched_entry:
+            featured_scenes.append({
+                "id": sp["id"],
+                "match_all": sp["match_all"],
+                "doc_id": matched_entry["doc_id"],
+                "doc_title": matched_entry["doc_title"],
+                "sec_id": matched_entry["sec_id"],
+                "heading": matched_entry["heading"],
+                "url": matched_entry["url"],
+                "note": sp["note"],
+                "excerpt": matched_entry["text"][:160] + ("…" if len(matched_entry["text"]) > 160 else ""),
+            })
+
     (DATA_DIR / "recommend_topics.json").write_text(
-        json.dumps({"built_at": built_at, "topics": recommend_topics}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            {"built_at": built_at, "topics": recommend_topics, "featured_scenes": featured_scenes},
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
         encoding="utf-8",
     )
 

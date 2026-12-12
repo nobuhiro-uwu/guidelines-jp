@@ -382,10 +382,43 @@ input {
 /* おすすめ資料ブロック（カード・影なし、朱の左線と綴じ面だけで示す） */
 .recommend-box {
   margin-bottom: 28px;
-  padding: 16px 20px;
+  padding: 18px 20px;
   background: var(--toji);
-  border-left: 2px solid var(--shu);
+  border-left: 3px solid var(--shu);
   animation: surface-in var(--dur-surface) var(--ease) both;
+}
+.featured-qa-block {
+  padding-bottom: 14px;
+}
+.featured-qa-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--sumi);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-tap) var(--ease);
+}
+.featured-qa-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transform: translateX(2px);
+}
+.featured-qa-btn:active {
+  transform: translateY(1px);
+}
+.featured-qa-meta {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--hai);
+}
+.related-docs-block {
+  padding-top: 14px;
+  border-top: 1px solid var(--kei);
 }
 .recommend-label {
   margin: 0 0 10px;

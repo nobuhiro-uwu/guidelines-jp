@@ -28,6 +28,7 @@
     searchIndex: null,
     history: null,
     topics: [],
+    featuredScenes: [],
     activeView: "search",
     searchScope: "all",
     lastHits: [],
@@ -563,7 +564,19 @@
     return `${start > 0 ? "…" : ""}${slice}${end < text.length ? "…" : ""}`;
   }
 
-  function renderRecommendations(analysis, scoredHits) {
+  function findFeaturedScene(rawQuery) {
+    const low = rawQuery.trim().toLowerCase();
+    if (!low || !state.featuredScenes.length) return null;
+    for (const sc of state.featuredScenes) {
+      const ok = sc.match_all.every((group) =>
+        group.some((kw) => low.includes(kw.toLowerCase()))
+      );
+      if (ok) return sc;
+    }
+    return null;
+  }
+
+  function renderRecommendations(analysis, scoredHits, featuredScene) {
     const box = $("recommendBox");
     if (!state.catalog) {
       box.hidden = true;
@@ -580,7 +593,6 @@
         docBestHit.set(entry.doc_id, entry);
       }
     }
-    // 意図トピックから推薦された資料にボーナスを加算
     for (const [did, w] of analysis.preferredDocs.entries()) {
       docScore.set(did, (docScore.get(did) || 0) + w * 40);
     }
@@ -589,12 +601,30 @@
       .sort((a, b) => b[1] - a[1])
       .map(([did]) => did)
       .filter((did) => docById.has(did))
-      .slice(0, 3);
+      .slice(0, featuredScene ? 2 : 3);
 
-    if (!rankedDocIds.length) {
+    if (!featuredScene && !rankedDocIds.length) {
       box.hidden = true;
       return;
     }
+
+    const featuredHtml = featuredScene
+      ? `
+        <div class="featured-qa-block">
+          <p class="recommend-label">この場面でまず読む Q&amp;A</p>
+          <div class="featured-qa-item">
+            <div class="recommend-item-head">
+              <button type="button" class="featured-qa-btn rec-jump-btn" data-doc-id="${escapeHtml(featuredScene.doc_id)}" data-sec-id="${escapeHtml(featuredScene.sec_id)}">
+                ${escapeHtml(featuredScene.heading)}
+              </button>
+              <a class="text-action" href="${escapeHtml(featuredScene.url)}" target="_blank" rel="noopener">公式 ↗</a>
+            </div>
+            <p class="recommend-reason">${escapeHtml(featuredScene.note)}</p>
+            <p class="featured-qa-meta">${escapeHtml(featuredScene.doc_title)}</p>
+          </div>
+        </div>
+      `
+      : "";
 
     const topicReasonByDoc = new Map();
     for (const { topic } of analysis.matchedTopics) {
@@ -605,34 +635,40 @@
       }
     }
 
-    const itemsHtml = rankedDocIds
-      .map((did) => {
-        const doc = docById.get(did);
-        const best = docBestHit.get(did);
-        const reason = topicReasonByDoc.get(did) || doc.summary;
-        const bestSecHtml = best
-          ? `<p class="recommend-best-sec">関連する見出し：<button type="button" class="text-action rec-jump-btn" style="padding:1px 4px;font-size:0.82rem;" data-doc-id="${escapeHtml(did)}" data-sec-id="${escapeHtml(best.sec_id)}">${escapeHtml(best.heading)}</button></p>`
-          : "";
-        return `
-          <div class="recommend-item">
-            <div class="recommend-item-head">
-              <button type="button" class="recommend-doc-btn rec-jump-btn" data-doc-id="${escapeHtml(did)}" data-sec-id="${best ? escapeHtml(best.sec_id) : ""}">
-                ${escapeHtml(doc.short_title)}
-              </button>
-              <a class="text-action" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">公式 ↗</a>
-            </div>
-            <p class="recommend-reason">${escapeHtml(reason)}</p>
-            ${bestSecHtml}
+    const docsHtml = rankedDocIds.length
+      ? `
+        <div class="${featuredScene ? "related-docs-block" : ""}">
+          <p class="recommend-label">${featuredScene ? "あわせて確認したい資料" : "まず読むと早いおすすめ資料"}</p>
+          <div class="recommend-list">
+            ${rankedDocIds
+              .map((did) => {
+                const doc = docById.get(did);
+                const best = docBestHit.get(did);
+                const reason = topicReasonByDoc.get(did) || doc.summary;
+                const bestSecHtml = best
+                  ? `<p class="recommend-best-sec">関連する見出し：<button type="button" class="text-action rec-jump-btn" style="padding:1px 4px;font-size:0.82rem;" data-doc-id="${escapeHtml(did)}" data-sec-id="${escapeHtml(best.sec_id)}">${escapeHtml(best.heading)}</button></p>`
+                  : "";
+                return `
+                  <div class="recommend-item">
+                    <div class="recommend-item-head">
+                      <button type="button" class="recommend-doc-btn rec-jump-btn" data-doc-id="${escapeHtml(did)}" data-sec-id="${best ? escapeHtml(best.sec_id) : ""}">
+                        ${escapeHtml(doc.short_title)}
+                      </button>
+                      <a class="text-action" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">公式 ↗</a>
+                    </div>
+                    <p class="recommend-reason">${escapeHtml(reason)}</p>
+                    ${bestSecHtml}
+                  </div>
+                `;
+              })
+              .join("")}
           </div>
-        `;
-      })
-      .join("");
+        </div>
+      `
+      : "";
 
     box.hidden = false;
-    box.innerHTML = `
-      <p class="recommend-label">まず読むと早いおすすめ資料</p>
-      <div class="recommend-list">${itemsHtml}</div>
-    `;
+    box.innerHTML = featuredHtml + docsHtml;
 
     box.querySelectorAll(".rec-jump-btn").forEach((btn) => {
       btn.addEventListener("click", () => openDocument(btn.dataset.docId, btn.dataset.secId || null));
@@ -674,7 +710,20 @@
     }
 
     const analysis = analyzeQuery(q);
+    const featuredScene = findFeaturedScene(q);
     const highlightTerms = [...analysis.directTerms, ...analysis.expandTerms];
+
+    // 希少語ほど高く評価する IDF 重み（例：「警察」「名刺」「健康診断」など具体的な語を優先）
+    const totalDocs = state.searchIndex.length || 1;
+    const idfMap = new Map();
+    for (const term of highlightTerms) {
+      let df = 0;
+      for (const e of state.searchIndex) {
+        if (e.heading.toLowerCase().includes(term) || e.text.toLowerCase().includes(term)) df += 1;
+      }
+      const idf = Math.log(1 + totalDocs / (df + 1));
+      idfMap.set(term, Math.max(0.6, Math.min(4.2, idf)));
+    }
 
     const scored = [];
     for (const entry of state.searchIndex) {
@@ -686,7 +735,7 @@
 
       // 完全フレーズ一致（短い語句のとき強く評価）
       if (q.length <= 16 && (headLow.includes(q.toLowerCase()) || bodyLow.includes(q.toLowerCase()))) {
-        score += headLow.includes(q.toLowerCase()) ? 45 : 22;
+        score += headLow.includes(q.toLowerCase()) ? 48 : 24;
       }
 
       for (const term of analysis.directTerms) {
@@ -694,24 +743,30 @@
         const inBody = bodyLow.includes(term);
         if (inHead || inBody) {
           directMatchedCount += 1;
-          if (inHead) score += 18;
-          if (inBody) score += 7;
+          const w = idfMap.get(term) || 1;
+          if (inHead) score += 12 * w;
+          if (inBody) score += 5 * w;
         }
       }
 
       for (const term of analysis.expandTerms) {
-        if (headLow.includes(term)) score += 9;
-        else if (bodyLow.includes(term)) score += 3;
+        const w = idfMap.get(term) || 1;
+        if (headLow.includes(term)) score += 6 * w;
+        else if (bodyLow.includes(term)) score += 2 * w;
       }
 
       if (score <= 0) continue;
 
       // 複数語が同時に一致したセクションを強く優先
-      if (directMatchedCount >= 2) score += directMatchedCount * 10;
+      if (directMatchedCount >= 2) score += directMatchedCount * 12;
       if (analysis.preferredDocs.has(entry.doc_id)) {
         score += Math.min(12, analysis.preferredDocs.get(entry.doc_id) * 5);
       }
       if (entry.doc_type === "qa") score += 4;
+      // 場面ピンポイント一致のQ&Aは一覧側でも先頭付近に来るよう加点
+      if (featuredScene && entry.doc_id === featuredScene.doc_id && entry.sec_id === featuredScene.sec_id) {
+        score += 220;
+      }
 
       scored.push({ entry, score });
     }
@@ -719,7 +774,7 @@
     scored.sort((a, b) => b.score - a.score);
     state.lastHits = scored.slice(0, 5).map((s) => s.entry);
 
-    renderRecommendations(analysis, scored);
+    renderRecommendations(analysis, scored, featuredScene);
 
     const shown = scored.slice(0, 35);
     if (!scored.length) {
@@ -873,6 +928,7 @@
       state.searchIndex = await idxRes.json();
       const topicJson = await topicRes.json();
       state.topics = topicJson.topics || [];
+      state.featuredScenes = topicJson.featured_scenes || [];
 
       renderDirectory();
       renderDevFiles();
