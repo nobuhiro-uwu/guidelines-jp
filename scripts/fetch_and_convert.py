@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT / "sources.json"
 STATE_PATH = ROOT / "data" / "state.json"
-USER_AGENT = "guidelines-jp-bot/0.1 (+https://github.com/guidelines-jp; civic-tech non-commercial archive)"
+USER_AGENT = "guidelines-jp-bot/0.1 (+https://github.com/nobuhiro-uwu/guidelines-jp; civic-tech non-commercial archive)"
 
 
 class Node:
