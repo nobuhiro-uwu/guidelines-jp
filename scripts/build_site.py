@@ -200,7 +200,7 @@ def build_rss(catalog: dict, history: list[dict]) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0">\n'
         "  <channel>\n"
-        "    <title>公的ガイドライン履歴アーカイブ (guidelines-jp)</title>\n"
+        "    <title>個人情報ルール検索（非公式）</title>\n"
         "    <description>国の公的ガイドライン・Q&amp;AをMarkdown化し改定差分を追跡する非公式アーカイブ</description>\n"
         "    <language>ja</language>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
@@ -384,7 +384,7 @@ def main() -> int:
 
     # AI エージェント向け llms.txt を生成
     llms_lines = [
-        "# guidelines-jp（公的ガイドライン履歴アーカイブ・非公式）",
+        "# 個人情報ルール検索（非公式 / guidelines-jp）",
         "",
         "> 個人情報保護委員会が公開する公式ガイドライン・Q&A（公共データ利用規約 第1.0版 / PDL1.0 準拠）を Markdown 化し、改定履歴を管理する非公式アーカイブです。",
         "> 回答や調査に利用する場合は、必ず出典（個人情報保護委員会ウェブサイト・各公式URL）を明記してください。",
