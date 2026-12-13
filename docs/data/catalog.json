@@ -1,8 +1,8 @@
 {
   "project": "guidelines-jp",
   "description": "個人情報保護委員会の公式ガイドライン・Q&Aを横断検索し、改定の履歴も確認できる非公式の閲覧サイト",
-  "built_at": "2026-12-12T17:17:31+09:00",
-  "last_checked_at": "2026-12-12T17:11:15+09:00",
+  "built_at": "2026-12-13T18:14:55+09:00",
+  "last_checked_at": "2026-12-13T18:14:33+09:00",
   "documents": [
     {
       "id": "ppc-guidelines-tsusoku",
@@ -30,7 +30,7 @@
       },
       "chars": 176680,
       "sections_count": 161,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -59,7 +59,7 @@
       },
       "chars": 154692,
       "sections_count": 704,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -88,7 +88,7 @@
       },
       "chars": 60273,
       "sections_count": 44,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -117,7 +117,7 @@
       },
       "chars": 30887,
       "sections_count": 42,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -146,7 +146,7 @@
       },
       "chars": 55541,
       "sections_count": 48,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -175,7 +175,7 @@
       },
       "chars": 25169,
       "sections_count": 33,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -204,7 +204,7 @@
       },
       "chars": 68042,
       "sections_count": 99,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -233,7 +233,7 @@
       },
       "chars": 69500,
       "sections_count": 195,
-      "last_checked_at": "2026-12-12T15:52:56+09:00",
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00"
     },
     {
@@ -260,10 +260,10 @@
         "url": "https://www.soumu.go.jp/main_content/001064287.pdf",
         "source_org": "総務省・経済産業省"
       },
-      "chars": 51885,
-      "sections_count": 25,
-      "last_checked_at": "2026-12-12T17:11:15+09:00",
-      "last_changed_at": "2026-12-12T17:11:15+09:00"
+      "chars": 51426,
+      "sections_count": 26,
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_changed_at": "2026-12-13T18:14:33+09:00"
     },
     {
       "id": "soumu-ai-guideline-checklist",
@@ -280,10 +280,10 @@
       "output_path": "guidelines/ai/ai_guideline_v12_checklist.md",
       "revision_note": "令和8年3月31日（第1.2版）",
       "latest_revision_pdf": null,
-      "chars": 2464,
+      "chars": 2462,
       "sections_count": 2,
-      "last_checked_at": "2026-12-12T17:11:15+09:00",
-      "last_changed_at": "2026-12-12T17:11:15+09:00"
+      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_changed_at": "2026-12-13T18:14:33+09:00"
     }
   ]
 }

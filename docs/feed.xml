@@ -4,7 +4,13 @@
     <title>個人情報・AIルール検索（非公式）</title>
     <description>国の個人情報保護・AI事業者ガイドラインとQ&amp;AをMarkdown化し改定差分を追跡する非公式アーカイブ</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 12 Dec 2026 08:17:31 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 09:14:55 +0000</lastBuildDate>
+    <item>
+      <title>Update guidelines: guidelines/ai/ai_guideline_v12_checklist.md,guidelines/ai/ai_guideline_v12_main.md</title>
+      <description>Update guidelines: guidelines/ai/ai_guideline_v12_checklist.md,guidelines/ai/ai_guideline_v12_main.md（対象: guidelines/ai/ai_guideline_v12_checklist.md, guidelines/ai/ai_guideline_v12_main.md）</description>
+      <guid isPermaLink="false">e646800da4279f2b987bc3c793356bfb8f971178</guid>
+      <pubDate>2026-12-13T09:14:55Z</pubDate>
+    </item>
     <item>
       <title>Add METI/Soumu AI Guidelines v1.2 (main &amp; checklist) and expand site to 個人情報・AIルール検索</title>
       <description>Add METI/Soumu AI Guidelines v1.2 (main &amp; checklist) and expand site to 個人情報・AIルール検索（対象: guidelines/ai/ai_guideline_v12_checklist.md, guidelines/ai/ai_guideline_v12_main.md）</description>
