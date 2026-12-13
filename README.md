@@ -1,5 +1,9 @@
 # 個人情報・AIルール検索（非公式 / guidelines-jp）
 
+* **公開サイト：** https://nobuhiro-uwu.github.io/guidelines-jp/
+* **制作記事（Zenn）：** https://zenn.dev/nobuhiro_uwu/articles/7573e626c1f85b
+* **AI エージェント向け案内（llms.txt）：** https://nobuhiro-uwu.github.io/guidelines-jp/llms.txt
+
 > **非公式アーカイブ・免責事項**  
 > 本リポジトリおよび公開サイトは、個人による非公式のオープンプロジェクトです。国の機関・地方公共団体が作成した公式サービスではありません。  
 > 法務・行政手続きにおける最終確認は、必ず各ページに記載された**公式の一次情報ページ**をご参照ください。
@@ -13,7 +17,7 @@
 
 ## 収録データと出典・ライセンス
 
-現在収録している個人情報保護委員会のコンテンツは、すべて同委員会の定める **[公共データ利用規約（第1.0版 / PDL1.0）](https://www.ppc.go.jp/notice/kiyaku)** に準拠して加工（Markdown 形式への変換・整形）し、各ファイルに出典 URL と加工表記を明記しています。
+現在収録している個人情報保護委員会および総務省・経済産業省のコンテンツは、いずれも **[公共データ利用規約（第1.0版 / PDL1.0）](https://www.ppc.go.jp/notice/kiyaku)**（[総務省利用規約](https://www.soumu.go.jp/menu_kyotsuu/policy/tyosaku.html)）に準拠して加工（Markdown 形式への変換・整形）し、各ファイルに出典 URL と加工表記を明記しています。また、ガイドライン本文中の条文ポップアップ参照には [Kohei-Wada/houritsu](https://github.com/Kohei-Wada/houritsu) の最新条文データを利用しています。
 
 | ファイル | タイトル | 出典（公式一次情報） |
 |---|---|---|
