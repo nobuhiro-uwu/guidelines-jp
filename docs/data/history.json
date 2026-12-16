@@ -1,9 +1,9 @@
 {
-  "built_at": "2026-12-13T18:14:55+09:00",
+  "built_at": "2026-12-16T18:35:25+09:00",
   "commits": [
     {
-      "sha": "e646800da4279f2b987bc3c793356bfb8f971178",
-      "short_sha": "e646800",
+      "sha": "f1f5d416d8de1125c5fb08904349a89c6de534a5",
+      "short_sha": "f1f5d41",
       "date": "2026-12-13T09:14:55Z",
       "subject": "Update guidelines: guidelines/ai/ai_guideline_v12_checklist.md,guidelines/ai/ai_guideline_v12_main.md",
       "files": [

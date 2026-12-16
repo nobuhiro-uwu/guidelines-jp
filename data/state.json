@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T18:14:33+09:00",
+  "updated_at": "2026-12-16T18:34:56+09:00",
   "documents": {
     "ppc-guidelines-tsusoku": {
       "title": "個人情報の保護に関する法律についてのガイドライン（通則編）",
@@ -11,7 +11,7 @@
       "sha256": "e0af5365eb8d94e1f7994bbbca22acc60de651eadfb1751ae7c84e7972bab109",
       "chars": 176680,
       "lines": 3137,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -26,7 +26,7 @@
       "sha256": "85a8d8d1eb74d809ff66ea67b6524a6988b7a4b16ae0fa59d416e832a727d0b5",
       "chars": 60273,
       "lines": 1048,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -41,7 +41,7 @@
       "sha256": "b2cb1aeb822ec72cecd6a5dde197ddbe9d0041116ffbdb30a54c111a00577ec6",
       "chars": 30887,
       "lines": 737,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -56,7 +56,7 @@
       "sha256": "e752084eb507d3e453a85ed5200df1e7b97902e3d04ced7f5fd0ddcee39536b0",
       "chars": 55541,
       "lines": 870,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -71,7 +71,7 @@
       "sha256": "4548fa213b927be3d09efe22288adda0e95bdc47b015977efdffcd034ee7bdd2",
       "chars": 25169,
       "lines": 604,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -86,7 +86,7 @@
       "sha256": "f1d257a947fd6aed62c635f718ed5b6ad114eca6ee0235172544c04e5b51230c",
       "chars": 154692,
       "lines": 4651,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -101,7 +101,7 @@
       "sha256": "2a934c48283373be7985d6bc11d82322f10d437c17b995cb78c0d4ecc4082f6a",
       "chars": 68042,
       "lines": 1256,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -116,7 +116,7 @@
       "sha256": "53f5bdfaee3fad3dc37e7e04b72bf5d645df2b17cd1e338b714bf7264616ec6d",
       "chars": 69500,
       "lines": 1794,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-12T15:52:56+09:00",
       "etag": "",
       "last_modified": ""
@@ -131,7 +131,7 @@
       "sha256": "1007e40c05b150d44d0527f59e78b88d1e2404dfbbbeef93cf572ada279596c4",
       "chars": 51426,
       "lines": 259,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-13T18:14:33+09:00",
       "etag": "\"1e4fa3-64e4bc10fe708\"",
       "last_modified": "Tue, 31 Mar 2026 06:05:28 GMT"
@@ -146,7 +146,7 @@
       "sha256": "1a4de42aa31791f6ef14e64866f6c99c84e4502f0557ddf2406f22d81cd6461e",
       "chars": 2462,
       "lines": 71,
-      "last_checked_at": "2026-12-13T18:14:33+09:00",
+      "last_checked_at": "2026-12-16T18:34:56+09:00",
       "last_changed_at": "2026-12-13T18:14:33+09:00",
       "etag": "\"cb062-64e4bc108f998\"",
       "last_modified": "Tue, 31 Mar 2026 06:05:28 GMT"
